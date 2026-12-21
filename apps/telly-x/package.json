@@ -1,0 +1,21 @@
+{
+  "name": "tellx-react",
+  "private": true,
+  "version": "8.0.0",
+  "description": "Tellx app \u2014 React single-file build (Liquid Glass)",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "terser": "^5.51.2",
+    "vite": "^5.4.11",
+    "vite-plugin-singlefile": "^2.0.3"
+  },
+  "license": "MIT"
+}

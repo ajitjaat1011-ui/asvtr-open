@@ -1,0 +1,58 @@
+@keyframes enter51{from{opacity:.35;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes bob51{to{translate:0 -7px;rotate:2deg}}
+@keyframes light51{0%,12%{background-position:120% 0}75%,100%{background-position:-40% 0}}
+@media(prefers-reduced-motion:no-preference){
+ :is(.glass51,.psa-auth-card,.au-card,.ob-slide.on,.hero-copy,.txcopy51){animation:enter51 .55s cubic-bezier(.22,.78,.24,1) both}
+ .float51{animation:bob51 4.4s ease-in-out infinite alternate}
+ .reflect51{background:linear-gradient(110deg,currentColor 30%,#ffffffc7 49%,currentColor 62%);background-size:280% 100%;animation:light51 7s infinite}
+ .glow51{transition:scale .23s,filter .23s}
+ .glow51:hover{scale:1.02;filter:brightness(1.08)}
+ .glow51:active{scale:.97}
+}
+:focus-visible{outline:3px solid var(--focus51,#7766f0);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-transparency:reduce){.glass51,.psa-auth-card{backdrop-filter:none!important;background:var(--surface,#faf9ff)!important}}
+#authShell .psa{--v:#6335cc;--l:#e9e4ff;--txt:#20183a;--sub:#574d70;--veil:#ffffffbd;--edge51:#fff9;--wash:radial-gradient(ellipse at 20% 54%,#c2aff4,transparent 54%),radial-gradient(ellipse at 92% 8%,#f8d9ed,transparent 43%),#eeeefa;color:var(--txt);background:var(--wash)!important;overflow:auto}
+:root[data-theme=dark] #authShell .psa{--v:#c7b2ff;--l:#352955;--txt:#f6f3ff;--sub:#cdc4e5;--veil:#211f35e8;--edge51:#ffffff24;--wash:radial-gradient(ellipse at 20% 55%,#483473,transparent 56%),radial-gradient(ellipse at 90% 10%,#3a2343,transparent 50%),#101019}
+.psa .psa-split-bg{background:none!important;pointer-events:none}
+.psa .psa-split-col{width:min(94%,1080px);padding:36px 20px 18px;display:grid;grid-template-columns:1fr minmax(408px,46%);gap:22px 6%;align-items:center;grid-template-rows:1fr auto}
+.psa .psa-word-stage{position:relative;display:block;text-align:left;height:auto;min-height:0;padding:0;animation:enter51 .6s ease}
+.psmark51{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:850;letter-spacing:-.04em;color:var(--txt);text-decoration:none}
+.psmark51 i,.talk51 b,.talk51 span{background:linear-gradient(150deg,#c7abff,#8046ef 55%,#491dad);border:1px solid #ffffff78;box-shadow:inset 1px 3px 6px #ffffff85,inset -3px -6px 9px #31127444,0 15px 34px #341a732e;border-radius:38% 38% 38% 9%}
+.psmark51 i{width:30px;height:26px}
+.pshead51{font:800 clamp(46px,5.4vw,75px)/1 var(--font-display,sans-serif);letter-spacing:-.065em;margin:26px 0 14px;color:var(--txt)}
+.pshead51 em{font:italic 1.06em Georgia,serif;color:var(--v);letter-spacing:-.06em}
+.psdesc51{color:var(--sub);font-size:17px;line-height:1.45;max-width:35ch;margin:0}
+.talk51{height:185px;position:relative;width:300px;margin:24px 0 0;transform:perspective(700px) rotateY(var(--psa-ry,0deg)) rotateX(var(--psa-rx,0deg))}
+.talk51 b,.talk51 span{display:flex;position:absolute;align-items:center;justify-content:center;width:174px;height:122px;transform:rotate(-9deg);gap:12px}
+.talk51 b i{width:18px;height:18px;border-radius:50%;background:white;box-shadow:0 5px 10px #431a7c44}
+.talk51 span{left:136px;top:65px;width:140px;height:96px;transform:rotate(12deg);background:linear-gradient(140deg,#ffffffd9,#ffffff48);border-radius:36px 36px 9px 36px;backdrop-filter:blur(14px);color:#5725be;font-size:34px;letter-spacing:-.24em;padding-right:8px;animation-delay:-2s}
+.psa .psa-auth-card{background:var(--veil)!important;border:1px solid var(--edge51)!important;box-shadow:inset 0 1px 1px #ffffff5c,0 26px 65px #2713421c!important;padding:clamp(20px,3vw,38px);border-radius:34px!important;transform:none!important}
+.psa .psa-panel-head{padding:25px 0 18px}.psa .psa-panel-head h1{font-size:32px;color:var(--txt)!important}
+.psa .psa-auth-tabs button{font-size:14px;height:42px;color:var(--sub)}
+.psa .psa-auth-tabs button.active,.psa .psa-cta{color:white!important;background:linear-gradient(168deg,#8652e7,#5823c2 75%)!important;box-shadow:inset 0 1px 2px #ffffff8a,0 8px 18px #4c21b221!important}
+.psa.psa-split-auth .psa-cta{font-size:16px;height:52px;border-radius:28px!important}
+.psa .psa-row{margin:5px 0;min-height:60px}.psa .psa-ric{background:var(--l)!important;color:var(--v)!important}
+.psa .psa-row:focus-within{border-color:var(--v)!important;box-shadow:0 0 0 3px var(--l)!important}
+.psa.psa-split-auth .psa-cap{font-size:10px;letter-spacing:.06em;color:var(--sub)}
+.psa.psa-split-auth .psa-gin,.psa.psa-split-auth .psa-gin::placeholder{font-size:16px}
+.psa.psa-split-auth .psa-link,.psa .psa-legal a,.psa .psa-minimal-foot a{font-size:13px;color:var(--v)!important}
+.psa.psa-split-auth .psa-link{padding:8px 0}
+.psa .psa-sep{display:none}.psa.psa-split-auth :is(.psa-trust,.psa-minimal-foot,.psa-legal){font-size:12px;line-height:1.55;color:var(--sub)}
+.psa .psa-minimal-foot{grid-column:1/-1}
+#appShell :is(.bottom-nav-pill,.modern-composer,.topbar){backdrop-filter:blur(24px) saturate(145%);box-shadow:0 8px 26px #3a23841c,inset 0 1px 1px #ffffff30}
+#appShell .bottom-nav-pill{border-radius:34px}
+#appShell .bottom-nav-pill button.active{background:#6933ce!important;color:#fff!important;border-radius:26px}
+@media(max-width:820px){
+ .psa .psa-split-col{display:flex;width:min(100%,510px);padding:28px 16px 16px;gap:18px;justify-content:center}
+ .psa .psa-word-stage{flex:none;width:100%;padding:0 6px}
+ .pshead51{margin:18px 0 8px;font-size:clamp(34px,8vw,40px)}.pshead51 br{display:none}
+ .psdesc51{font-size:14px;max-width:32ch}.talk51{position:absolute;right:-2px;top:-6px;margin:0;scale:.26;transform-origin:top right;pointer-events:none}
+ .psa .psa-panel-head h1{font-size:26px}.psa .psa-panel-head{padding:18px 0 10px}
+ .psa .psa-minimal-foot{margin:0}.psa .psa-auth-card{padding:18px}
+ .psa:not(.psa-mode-login) :is(.pshead51,.psdesc51){display:none}
+}
+#psAuthRoot .psa-gin::placeholder{color:var(--sub)!important;opacity:.82}
+#psAuthRoot .psa .psa-legal a{color:var(--v)!important}
+#psAuthRoot .rate51{font-size:13px;color:var(--sub);background:var(--l);text-align:center;border-radius:14px;margin:8px 0;padding:10px;line-height:1.5}
+@media(max-width:820px){#psAuthRoot .psa .psa-word-stage{text-align:left;min-height:0;display:block}#psAuthRoot .pshead51{font-size:clamp(30px,8vw,37px)}}

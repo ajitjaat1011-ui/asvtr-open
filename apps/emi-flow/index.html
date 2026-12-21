@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ef">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EMI Flow">
+<meta name="description" content="EMI Flow v4.1 — Soft Rounded Personal Loan, BNPL & EMI Telemetry Studio by AS&VTR × Orbit OS. Cloud-synced on Turso.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>EMI Flow — Soft Financial Telemetry · AS&amp;VTR Studio</title>
+<style>
+:root{
+  --bg:#f5f3ee;
+  --bg2:#ece8df;
+  --card:rgba(255,255,255,.86);
+  --card-solid:#ffffff;
+  --field:rgba(241,238,230,.92);
+  --ink:#0c1017;
+  --ink2:#2d3442;
+  --mut:#687082;
+  --mut2:#969eae;
+  --bd:rgba(12,16,23,.07);
+  --bd-strong:rgba(12,16,23,.13);
+  --acc:#ff5f3d;
+  --acc2:#ff8a4c;
+  --acc-soft:rgba(255,95,61,.12);
+  --mint:#0d9f88;
+  --mint-bright:#2fe3c2;
+  --violet:#7c5cff;
+  --ok:#0d9f88; --okbg:rgba(13,159,136,.12);
+  --warn:#d97706; --warnbg:rgba(217,119,6,.13);
+  --danger:#e11d48; --dangerbg:rgba(225,29,72,.12);
+  --sh:0 14px 36px rgba(12,16,23,.05), 0 2px 6px rgba(12,16,23,.03);
+  --sh-lg:0 24px 56px rgba(12,16,23,.10), 0 4px 14px rgba(12,16,23,.04);
+  --nav-bg:rgba(255,255,255,.84);
+  --nav-bd:rgba(12,16,23,.09);
+  --nav-sh:0 20px 50px rgba(12,16,23,.14), 0 4px 14px rgba(12,16,23,.06);
+  --r:28px; --r-sm:20px; --r-pill:999px;
+  --font-sans:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --font-display:'Bricolage Grotesque','Manrope',sans-serif;
+  --font-mono:'IBM Plex Mono',monospace;
+}
+[data-theme=dark]{
+  --bg:#090c12;
+  --bg2:#101520;
+  --card:rgba(20,25,36,.82);
+  --card-solid:#151b26;
+  --field:rgba(28,35,49,.92);
+  --ink:#f6f7fb;
+  --ink2:#c7cfdf;
+  --mut:#8994a8;
+  --mut2:#5c667a;
+  --bd:rgba(255,255,255,.08);
+  --bd-strong:rgba(255,255,255,.15);
+  --acc:#ff5f3d;
+  --acc2:#ff8a4c;
+  --acc-soft:rgba(255,95,61,.16);
+  --mint:#2fe3c2;
+  --mint-bright:#6ff2d8;
+  --ok:#2fe3c2; --okbg:rgba(47,227,194,.14);
+  --warn:#fbbf24; --warnbg:rgba(251,191,36,.14);
+  --danger:#fb7185; --dangerbg:rgba(251,113,133,.15);
+  --sh:0 18px 42px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.05);
+  --sh-lg:0 28px 68px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.08);
+  --nav-bg:rgba(18,23,34,.84);
+  --nav-bd:rgba(255,255,255,.11);
+  --nav-sh:0 24px 60px rgba(0,0,0,.72), inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:15px;line-height:1.48;
+  -webkit-font-smoothing:antialiased;
+  min-height:100dvh;overflow-x:hidden;
+}
+body{
+  background-image:
+    radial-gradient(640px 420px at 8% -6%, rgba(255,95,61,.13), transparent 65%),
+    radial-gradient(560px 400px at 94% 4%, rgba(47,227,194,.11), transparent 65%),
+    radial-gradient(520px 420px at 50% 98%, rgba(124,92,255,.08), transparent 70%);
+  background-attachment:fixed;
+}
+body.noanim *,body.noanim *::before,body.noanim *::after{animation:none!important;transition:none!important}
+button,input,select,textarea{font:inherit;color:inherit;background:none;border:0;outline:0}
+button{cursor:pointer;user-select:none}
+a{color:var(--acc);text-decoration:none}
+.hidden{display:none!important}
+.ic{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ic.lg{width:24px;height:24px}
+.ic.sm{width:17px;height:17px}
+.ic.xs{width:14px;height:14px}
+
+h1,h2,h3,.spl-name,.ob-title,.au-hero h1,.hero .hv,.htile .v,.bigstat .v,.emirow .amt{
+  font-family:var(--font-display);
+  letter-spacing:-.03em;
+}
+h1{font-size:24px;font-weight:800;line-height:1.15}
+h2{font-size:19px;font-weight:750}
+h3{font-size:15.5px;font-weight:700}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+.tiny{font-size:11.5px}
+.num{font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grow{flex:1;min-width:0}
+.wfull{width:100%}
+
+.mono-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--font-mono);
+  font-size:10.5px;font-weight:600;
+  letter-spacing:.13em;text-transform:uppercase;
+  padding:5px 12px;border-radius:999px;
+  background:var(--acc-soft);color:var(--acc);
+  border:1px solid rgba(255,95,61,.22);
+}
+
+/* Soft Pill Primary CTA */
+.pill{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;padding:16px 24px;border-radius:999px;
+  background:linear-gradient(135deg,#ff5f3d 0%,#ff8a4c 100%);
+  color:#fff;font-weight:800;font-size:15.5px;letter-spacing:-.01em;
+  box-shadow:0 14px 32px rgba(255,95,61,.32), inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .16s ease,box-shadow .2s ease,opacity .15s;
+}
+.pill:hover{transform:translateY(-1px);box-shadow:0 18px 38px rgba(255,95,61,.40)}
+.pill:active{transform:scale(.985)}
+.pill:disabled{opacity:.55;pointer-events:none}
+
+.btn2{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 20px;border-radius:999px;
+  background:var(--card);border:1px solid var(--bd-strong);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  color:var(--ink);font-weight:700;font-size:13.5px;
+  transition:transform .14s ease,border-color .15s;
+}
+.btn2:active{transform:scale(.98)}
+.btn2.danger{color:var(--danger);background:var(--dangerbg);border-color:transparent}
+
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 12px;border-radius:999px;
+  font-size:11.5px;font-weight:700;
+  background:var(--field);color:var(--ink2);
+}
+.chip.ok{background:var(--okbg);color:var(--ok)}
+.chip.warn{background:var(--warnbg);color:var(--warn)}
+.chip.bad{background:var(--dangerbg);color:var(--danger)}
+.chip.acc{background:var(--acc-soft);color:var(--acc)}
+
+/* Soft Rounded Form Fields */
+label.fl{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:14px 0 6px 4px;letter-spacing:.01em}
+input,select,textarea{
+  width:100%;padding:15px 18px;border-radius:22px;
+  background:var(--field);border:1.5px solid var(--bd);
+  color:var(--ink);font-size:15px;font-weight:600;
+  transition:border-color .18s,background .18s,box-shadow .18s;
+}
+input::placeholder,textarea::placeholder{color:var(--mut2);font-weight:500}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--acc);background:var(--card-solid);
+  box-shadow:0 0 0 4px rgba(255,95,61,.12);
+}
+.frow{
+  display:flex;align-items:center;background:var(--field);
+  border-radius:22px;border:1.5px solid var(--bd);padding-right:8px;
+  transition:border-color .18s,box-shadow .18s;
+}
+.frow:focus-within{border-color:var(--acc);background:var(--card-solid);box-shadow:0 0 0 4px rgba(255,95,61,.12)}
+.frow input{border:0!important;background:transparent!important;box-shadow:none!important}
+.frow .fx{padding:0 4px 0 18px;color:var(--mut);font-weight:800;font-size:14.5px}
+.frow .ieye{width:38px;height:38px;border-radius:50%;color:var(--mut);display:flex;align-items:center;justify-content:center}
+
+/* Soft Cards */
+.card{
+  background:var(--card);
+  backdrop-filter:blur(22px) saturate(160%);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  border-radius:28px;
+  padding:20px;
+  border:1px solid var(--bd);
+  box-shadow:var(--sh);
+}
+.card + .card{margin-top:14px}
+
+/* ======================= 1. SPLASH ======================= */
+#scr-splash{
+  position:fixed;inset:0;z-index:80;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:32px 24px;text-align:center;color:#fff;
+  background:
+    radial-gradient(560px 380px at 15% 15%, rgba(255,95,61,.32), transparent 65%),
+    radial-gradient(520px 360px at 85% 80%, rgba(47,227,194,.24), transparent 65%),
+    linear-gradient(165deg, #090c12 0%, #111724 55%, #0c1019 100%);
+  overflow:hidden;
+}
+#scr-splash .spl-icon{
+  width:88px;height:88px;border-radius:30px;
+  background:linear-gradient(135deg,#ff5f3d 0%,#ff8a4c 100%);
+  border:1px solid rgba(255,255,255,.28);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 24px 54px rgba(255,95,61,.42);
+  margin-bottom:20px;
+}
+#scr-splash .spl-name{font-size:36px;font-weight:800;letter-spacing:-.04em}
+#scr-splash .spl-tag{margin-top:10px;font-size:15.5px;font-weight:500;opacity:.84;line-height:1.5}
+#scr-splash .spl-foot{position:absolute;bottom:38px;left:0;right:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+#scr-splash .wave{position:absolute;inset:auto 0 0 0;height:40%;pointer-events:none;opacity:.5}
+
+/* ======================= 2. ONBOARDING ======================= */
+.ob-page{
+  min-height:100dvh;max-width:460px;margin:0 auto;
+  padding:22px 22px calc(26px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.ob-skip{
+  padding:8px 15px;border-radius:999px;
+  background:var(--card);border:1px solid var(--bd);
+  color:var(--ink2);font-weight:700;font-size:12.5px;
+  box-shadow:var(--sh);
+}
+.ob-stage{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:12px 6px;
+}
+.ob-slide{display:none;flex-direction:column;align-items:center;width:100%;animation:fadeIn .32s ease}
+.ob-slide.on{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ob-art{
+  width:250px;height:250px;border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255,95,61,.18), transparent 65%),
+    radial-gradient(circle at 75% 75%, rgba(47,227,194,.16), transparent 65%),
+    var(--card);
+  border:1px solid var(--bd);
+  box-shadow:var(--sh-lg);
+  margin:10px auto 28px;position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.ob-art::after{
+  content:"";position:absolute;inset:14px;border-radius:50%;
+  border:1.5px dashed rgba(255,95,61,.24);pointer-events:none;
+}
+.ob-title{font-size:27px;font-weight:800;line-height:1.18;color:var(--ink);margin-bottom:10px}
+.ob-title b{
+  background:linear-gradient(135deg,#ff5f3d 0%,#ff8a4c 55%,#0d9f88 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.ob-sub{color:var(--mut);font-size:14.5px;max-width:310px;line-height:1.6}
+.ob-dots{display:flex;gap:8px;justify-content:center;margin:18px 0 20px}
+.ob-dots i{width:8px;height:8px;border-radius:99px;background:var(--bd-strong);transition:all .25s}
+.ob-dots i.on{width:28px;background:var(--acc)}
+
+.tiles3d{position:relative;width:200px;height:180px}
+.tiles3d .t{
+  position:absolute;width:68px;height:68px;border-radius:24px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 16px 32px rgba(12,16,23,.14);background:var(--card-solid);
+  border:1px solid var(--bd);
+  overflow:hidden;transform:rotate(var(--rot,0deg));
+  animation:floaty 4s ease-in-out infinite;
+}
+.tiles3d .t img{width:100%;height:100%;object-fit:cover}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}50%{transform:translateY(-7px) rotate(var(--rot,0deg))}}
+.calbell{position:relative;width:190px;height:175px;display:flex;align-items:center;justify-content:center}
+.calbell .cal{width:156px;background:var(--card-solid);border-radius:24px;padding:12px;box-shadow:var(--sh);border:1px solid var(--bd)}
+.calbell .cal .ch{display:flex;justify-content:space-between;font-size:10px;font-weight:800;color:var(--mut);margin-bottom:7px}
+.calbell .cal .cg{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.calbell .cal .cg i{aspect-ratio:1;border-radius:8px;background:var(--field);font-style:normal}
+.calbell .cal .cg i.h{background:linear-gradient(135deg,#ff5f3d,#ff8a4c)}
+.calbell .bellic{position:absolute;left:4px;top:6px;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#ff5f3d,#ff8a4c);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 24px rgba(255,95,61,.35)}
+.calbell .due{position:absolute;right:-4px;bottom:8px;background:var(--card-solid);border-radius:999px;padding:8px 14px;box-shadow:var(--sh);border:1px solid var(--bd);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800}
+.calbell .due span{color:var(--acc);display:block;font-size:9.5px}
+.bars3d{display:flex;align-items:flex-end;gap:12px;height:140px;padding:0 16px}
+.bars3d .b{width:26px;border-radius:999px;background:linear-gradient(180deg,#ff5f3d,#ff8a4c);box-shadow:0 10px 22px rgba(255,95,61,.28)}
+.bars3d .b:nth-child(1){height:46%}.bars3d .b:nth-child(2){height:68%}.bars3d .b:nth-child(3){height:84%}.bars3d .b:nth-child(4){height:100%;background:linear-gradient(180deg,#0d9f88,#2fe3c2)}
+
+/* ======================= 3. AUTH (LOGIN & REGISTER) ======================= */
+.au-page{
+  min-height:100dvh;max-width:460px;margin:0 auto;
+  padding:22px 22px calc(28px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;
+}
+.au-back{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--card);border:1px solid var(--bd);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--sh);margin-bottom:14px;
+}
+.au-card{
+  background:var(--card);
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  border:1px solid var(--bd);
+  border-radius:32px;
+  padding:24px 20px;
+  box-shadow:var(--sh-lg);
+}
+.au-hero{margin-bottom:6px}
+.au-hero h1{font-size:26px;font-weight:800}
+.au-hero p{color:var(--mut);font-size:13.5px;margin-top:4px}
+.au-links{display:flex;justify-content:space-between;align-items:center;margin:10px 4px 4px;font-size:12.5px}
+.au-links .lk{color:var(--acc);font-weight:700}
+.au-foot{text-align:center;color:var(--mut);font-size:13.5px;margin-top:18px}
+.au-foot b{color:var(--acc);cursor:pointer;font-weight:800}
+.chk{display:flex;align-items:flex-start;gap:10px;margin-top:14px;font-size:12.5px;color:var(--mut);line-height:1.5}
+.chk input{width:19px;height:19px;margin-top:2px;accent-color:var(--acc);flex-shrink:0;padding:0;border-radius:6px}
+.aerr{margin-top:12px;padding:12px 16px;border-radius:18px;background:var(--dangerbg);color:var(--danger);font-size:12.5px;font-weight:700}
+
+/* ======================= 4. MAIN APP SHELL & SOFT UI ======================= */
+#app{
+  max-width:460px;margin:0 auto;
+  padding:14px 16px calc(116px + env(safe-area-inset-bottom));
+  min-height:100dvh;
+}
+.app-scr{display:none;animation:fadeIn .22s ease}
+.app-scr.on{display:block}
+
+/* Soft Round Pill Topbar */
+.topbar{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 10px 8px 10px;
+  margin-bottom:16px;
+  border-radius:999px;
+  background:var(--card);
+  backdrop-filter:blur(22px) saturate(160%);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid var(--bd);
+  box-shadow:var(--sh);
+}
+.topbar-ava{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,#ff5f3d 0%,#ff8a4c 100%);
+  color:#fff;font-family:var(--font-display);font-weight:800;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;box-shadow:0 8px 18px rgba(255,95,61,.28);
+  cursor:pointer;
+}
+.topbar .tb-title{font-size:11px;color:var(--mut);font-weight:600;line-height:1.1}
+.topbar h1{font-size:16px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-ic{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--field);border:1px solid var(--bd);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink);position:relative;flex-shrink:0;
+  transition:transform .14s ease,background .15s;
+}
+.tb-ic:active{transform:scale(.93)}
+.tb-ic .dot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--acc);border:2px solid var(--card-solid)}
+
+.pgtitle{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 12px 8px 16px;
+  margin-bottom:16px;
+  border-radius:999px;
+  background:var(--card);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--bd);
+  box-shadow:var(--sh);
+}
+.pgtitle h1{font-size:19px;font-weight:800}
+
+/* Orbit OS × AS&VTR Soft Hero Card with Circular Progress Gauge */
+.hero{
+  position:relative;overflow:hidden;
+  border-radius:32px;
+  padding:22px 20px 18px;
+  color:#fff;
+  background:
+    radial-gradient(360px 240px at 92% 12%, rgba(255,95,61,.40), transparent 65%),
+    radial-gradient(300px 220px at 8% 92%, rgba(47,227,194,.26), transparent 65%),
+    linear-gradient(155deg, #0d121c 0%, #161e2e 58%, #0f1522 100%);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 24px 56px rgba(9,12,18,.28), inset 0 1px 0 rgba(255,255,255,.12);
+  margin-bottom:16px;
+}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.hero .hl{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--font-mono);font-size:10px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;
+  background:rgba(255,255,255,.09);color:rgba(255,255,255,.86);
+  border:1px solid rgba(255,255,255,.12);
+}
+.hero .hv{font-size:34px;font-weight:800;letter-spacing:-.04em;margin-top:8px;line-height:1.05}
+.hero .hv small{font-size:12px;font-weight:700;color:#fda4af;margin-left:4px}
+.hero-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hero-pill{
+  font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;
+  background:rgba(255,255,255,.08);color:rgba(255,255,255,.82);
+  border:1px solid rgba(255,255,255,.1);
+}
+.hero-ring{
+  position:relative;width:88px;height:88px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-ring svg{transform:rotate(-90deg);width:88px;height:88px}
+.hero-ring-txt{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+}
+.hero-ring-txt b{font-family:var(--font-display);font-size:18px;font-weight:800;line-height:1}
+.hero-ring-txt span{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.72;margin-top:2px}
+.hero .spark{width:100%;height:56px;margin-top:12px;display:block}
+.hero-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.09);
+}
+.hero .vlink{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:999px;
+  background:rgba(255,255,255,.12);color:#fff;
+  font-size:12px;font-weight:700;
+  border:1px solid rgba(255,255,255,.15);
+  transition:background .15s;
+}
+.hero .vlink:hover{background:rgba(255,255,255,.2)}
+
+/* Soft Rounded 2x2 Bento Grid */
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.htile{
+  background:var(--card);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-radius:26px;padding:16px;
+  border:1px solid var(--bd);box-shadow:var(--sh);
+  cursor:pointer;transition:transform .15s ease,border-color .15s;
+  display:flex;flex-direction:column;
+}
+.htile:hover{border-color:rgba(255,95,61,.28)}
+.htile:active{transform:scale(.98)}
+.htile-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.htile .hic{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.hic.p{background:rgba(255,95,61,.14);color:#ff5f3d}
+.hic.g{background:rgba(13,159,136,.14);color:var(--ok)}
+.hic.b{background:rgba(124,92,255,.14);color:#7c5cff}
+.hic.o{background:rgba(255,138,76,.16);color:#ff8a4c}
+.htile .k{font-family:var(--font-mono);font-size:10px;color:var(--mut);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.htile .v{font-size:21px;font-weight:800;margin-top:3px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.htile .s{font-size:11.5px;color:var(--mut);margin-top:2px;font-weight:600}
+
+/* Home Schedule Section */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin:18px 4px 10px}
+.sec-head h2{font-size:16.5px;font-weight:800}
+.sec-pill{
+  padding:6px 13px;border-radius:999px;
+  background:var(--card);border:1px solid var(--bd);
+  font-size:12px;font-weight:700;color:var(--acc);
+}
+
+.motivate{
+  margin-top:14px;padding:14px 18px;border-radius:999px;
+  background:var(--card);border:1px solid var(--bd);
+  box-shadow:var(--sh);
+  color:var(--ink2);font-size:12.5px;font-weight:600;
+  display:flex;align-items:center;gap:10px;
+}
+.motivate.warn{background:var(--warnbg);color:var(--warn);border-color:rgba(217,119,6,.25)}
+
+/* Soft Rounded Search & Segmented Pill Tabs */
+.fsearch{
+  display:flex;align-items:center;gap:10px;
+  background:var(--card);border-radius:999px;padding:12px 18px;
+  border:1px solid var(--bd);box-shadow:var(--sh);margin-bottom:12px;
+}
+.fsearch input{border:0!important;background:transparent!important;padding:0!important;font-size:14px;box-shadow:none!important}
+.fsearch .ic{color:var(--mut)}
+
+.seg2{
+  display:flex;background:var(--card);padding:5px;
+  border-radius:999px;border:1px solid var(--bd);
+  box-shadow:var(--sh);margin-bottom:14px;gap:4px;
+}
+.seg2 button{
+  flex:1;padding:10px 10px;border-radius:999px;
+  font-size:12.5px;font-weight:700;color:var(--mut);
+  transition:all .18s ease;
+}
+.seg2 button.on{
+  background:linear-gradient(135deg,#ff5f3d 0%,#ff8a4c 100%);
+  color:#fff;box-shadow:0 6px 16px rgba(255,95,61,.28);
+}
+
+/* Soft Rounded EMI Cards */
+.emilist{display:flex;flex-direction:column;gap:11px}
+.emirow{
+  display:flex;align-items:center;gap:13px;
+  background:var(--card);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  padding:15px 16px;border-radius:26px;
+  border:1px solid var(--bd);box-shadow:var(--sh);
+  cursor:pointer;transition:transform .14s ease,border-color .15s;
+}
+.emirow:hover{border-color:rgba(255,95,61,.28)}
+.emirow:active{transform:scale(.985)}
+.logo{width:46px;height:46px;border-radius:50%;flex-shrink:0;object-fit:cover;box-shadow:0 6px 14px rgba(12,16,23,.08);border:1px solid var(--bd)}
+.logo.ph{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px}
+.emirow .t{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.emirow .s{font-size:12px;color:var(--mut);margin-top:2px;font-weight:600}
+.emirow .mini-prog{height:5px;border-radius:99px;background:var(--field);overflow:hidden;margin-top:7px;max-width:140px}
+.emirow .mini-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff5f3d,#2fe3c2)}
+.emirow .amt{font-weight:800;font-size:16.5px;text-align:right;font-variant-numeric:tabular-nums}
+.emirow .st{font-size:11px;font-weight:700;margin-top:4px;text-align:right;padding:3px 9px;border-radius:999px;display:inline-block}
+.emirow .st.ok{background:var(--okbg);color:var(--ok)}
+.emirow .st.warn{background:var(--warnbg);color:var(--warn)}
+.emirow .st.bad{background:var(--dangerbg);color:var(--danger)}
+.emirow .st.mut{background:var(--field);color:var(--mut)}
+.fabpill{margin-top:16px}
+
+/* Insights */
+.bigstat .k{font-family:var(--font-mono);font-size:11px;color:var(--mut);font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.bigstat .vrow{display:flex;align-items:baseline;gap:10px;margin-top:4px}
+.bigstat .v{font-size:30px;font-weight:800;letter-spacing:-.03em}
+.delta{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+.delta.up{background:var(--okbg);color:var(--ok)}
+.delta.down{background:var(--dangerbg);color:var(--danger)}
+.chartbars{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;height:132px;padding:18px 4px 4px;margin-top:8px}
+.chartbars .b{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content: flex-end}
+.chartbars .b i{width:100%;max-width:30px;border-radius:999px;background:linear-gradient(180deg,#ff5f3d 0%,#ff8a4c 100%);min-height:8px;transition:height .4s}
+.chartbars .b.past i{background:var(--field);border:1px solid var(--bd)}
+.chartbars .b .l{font-size:11px;color:var(--mut);font-weight:700}
+.chartbars .b .val{font-size:10px;color:var(--mut);font-weight:700}
+
+.donutrow{display:flex;align-items:center;gap:18px;margin-top:8px}
+.donut{width:132px;height:132px;position:relative;flex-shrink:0}
+.donut svg{transform:rotate(-90deg)}
+.donut .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.donut .dc b{font-size:15px;font-weight:800}
+.donut .dc span{font-size:10.5px;color:var(--mut)}
+.dleg{display:flex;flex-direction:column;gap:8px;flex:1}
+.dleg .li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.dleg .li i{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.dleg .li .pc{margin-left:auto;color:var(--mut);font-weight:700;font-size:12px}
+
+.trendwrap{height:110px;margin-top:8px}
+.trendwrap svg{width:100%;height:100%;overflow:visible}
+.oknote{display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:999px;background:var(--okbg);color:var(--ok);font-weight:700;font-size:13px;margin-top:14px}
+
+/* Calendar */
+.cal{background:var(--card);border-radius:28px;padding:18px;border:1px solid var(--bd);box-shadow:var(--sh)}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.calhead b{font-size:16px;font-weight:800}
+.calnav{width:38px;height:38px;border-radius:50%;background:var(--field);display:flex;align-items:center;justify-content:center}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.calgrid .dow{font-size:11px;font-weight:700;color:var(--mut);padding:4px 0}
+.calgrid .cday{
+  aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;font-size:13px;font-weight:700;
+  position:relative;cursor:pointer;transition:transform .12s;
+}
+.calgrid .cday:active{transform:scale(.92)}
+.calgrid .cday.today{background:var(--field);color:var(--acc);border:1.5px solid var(--acc)}
+.calgrid .cday.due{background:linear-gradient(135deg,#ff5f3d,#ff8a4c);color:#fff;box-shadow:0 6px 14px rgba(255,95,61,.30)}
+.calgrid .cday.odata{background:var(--danger);color:#fff}
+.duelist{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.duerow{display:flex;align-items:center;gap:12px;background:var(--card);padding:14px 16px;border-radius:24px;border:1px solid var(--bd);box-shadow:var(--sh);cursor:pointer}
+.duerow .d{min-width:48px;padding:6px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc);font-weight:800;font-size:12px;text-align:center}
+.duerow .n{font-weight:700;font-size:14px;flex:1}
+.duerow .a{font-weight:800;font-size:15px}
+
+/* Add / Edit EMI */
+.cattiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cattile{
+  background:var(--card);border:1.5px solid var(--bd);border-radius:24px;
+  padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:7px;
+  font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer;box-shadow:var(--sh);
+  transition:all .16s ease;
+}
+.cattile .cic{width:40px;height:40px;border-radius:50%;background:var(--field);display:flex;align-items:center;justify-content:center;color:var(--acc)}
+.cattile.on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc)}
+.cattile.on .cic{background:linear-gradient(135deg,#ff5f3d,#ff8a4c);color:#fff}
+.selectrow{position:relative}
+.selectrow select{appearance:none;-webkit-appearance:none;padding-right:38px}
+.selectrow::after{content:"▾";position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none;font-size:14px}
+.swrow{display:flex;align-items:center;justify-content:space-between;background:var(--card);padding:15px 18px;border-radius:24px;border:1px solid var(--bd);box-shadow:var(--sh);margin-top:14px}
+.swrow .t{font-weight:700;font-size:14.5px}
+.sw{position:relative;width:48px;height:28px;display:inline-block}
+.sw input{opacity:0;width:0;height:0}
+.sw i{position:absolute;inset:0;background:var(--bd-strong);border-radius:99px;transition:.2s;cursor:pointer}
+.sw i::before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+.sw input:checked + i{background:linear-gradient(135deg,#ff5f3d,#ff8a4c)}
+.sw input:checked + i::before{transform:translateX(20px)}
+
+/* Profile */
+.pcard{display:flex;align-items:center;gap:14px;background:var(--card);padding:18px;border-radius:28px;border:1px solid var(--bd);box-shadow:var(--sh)}
+.pava{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#ff5f3d,#ff8a4c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;flex-shrink:0;box-shadow:0 12px 26px rgba(255,95,61,.3)}
+.pcard h2{font-size:18px;font-weight:800}
+.pcard .em{font-size:12.5px;color:var(--mut);margin-top:2px}
+.pcard .editbtn{margin-top:8px;display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:999px;background:var(--acc-soft);color:var(--acc);font-size:12px;font-weight:700}
+.mlist{background:var(--card);border-radius:28px;border:1px solid var(--bd);box-shadow:var(--sh);overflow:hidden}
+.mrow{display:flex;align-items:center;gap:12px;padding:15px 18px;width:100%;text-align:left;cursor:pointer;transition:background .15s}
+.mrow:hover{background:rgba(255,95,61,.04)}
+.mrow + .mrow{border-top:1px solid var(--bd)}
+.mrow .mic{width:38px;height:38px;border-radius:50%;background:var(--acc-soft);color:var(--acc);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mrow .mt{font-weight:700;font-size:14.5px;flex:1}
+.mrow .chev{color:var(--mut2)}
+.logout{margin-top:16px;width:100%;padding:15px;border-radius:999px;background:var(--dangerbg);color:var(--danger);font-weight:800;font-size:14.5px;text-align:center}
+
+/* ======================= 5. FLOATING ROUND PILL BOTTOM NAV BAR ======================= */
+.nav{
+  position:fixed;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:max(14px, env(safe-area-inset-bottom));
+  width:calc(100% - 28px);
+  max-width:428px;
+  z-index:45;
+  background:var(--nav-bg);
+  backdrop-filter:blur(28px) saturate(190%);
+  -webkit-backdrop-filter:blur(28px) saturate(190%);
+  border:1px solid var(--nav-bd);
+  border-radius:999px;
+  padding:7px 9px;
+  box-shadow:var(--nav-sh);
+}
+.navin{
+  display:grid;
+  grid-template-columns:1fr 1fr auto 1fr 1fr;
+  align-items:center;
+  gap:4px;
+}
+.navbtn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;padding:7px 6px;border-radius:999px;
+  color:var(--mut);font-size:10.5px;font-weight:700;
+  transition:all .18s ease;
+}
+.navbtn .nic{
+  width:28px;height:24px;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .18s ease;
+}
+.navbtn.on{
+  color:var(--acc);
+  background:var(--acc-soft);
+}
+.navbtn.on .nic{transform:translateY(-1px)}
+.navplus{
+  width:50px;height:50px;border-radius:50%;
+  margin:0 4px;
+  background:linear-gradient(135deg,#ff5f3d 0%,#ff8a4c 100%);
+  color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 28px rgba(255,95,61,.42), inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.navplus:hover{transform:scale(1.04)}
+.navplus:active{transform:scale(.94)}
+
+/* ======================= 6. SOFT SHEETS & OVERLAYS ======================= */
+.ov{position:fixed;inset:0;background:rgba(9,12,18,.52);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:60;display:none;align-items:flex-end;justify-content:center;padding:0 8px}
+.ov.on{display:flex;animation:fadeIn .18s ease}
+.sheet{
+  width:100%;max-width:452px;
+  background:var(--card-solid);
+  border:1px solid var(--bd);
+  border-radius:32px 32px 26px 26px;
+  margin-bottom:max(10px, env(safe-area-inset-bottom));
+  padding:14px 20px calc(24px + env(safe-area-inset-bottom));
+  max-height:88dvh;overflow-y:auto;
+  box-shadow:var(--sh-lg);
+}
+.grab{width:42px;height:5px;border-radius:99px;background:var(--bd-strong);margin:2px auto 12px}
+.dsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--field);padding:14px;border-radius:22px;margin:12px 0;text-align:center}
+.dsum .k{font-family:var(--font-mono);font-size:10px;color:var(--mut);font-weight:600;text-transform:uppercase}
+.dsum .v{font-size:15.5px;font-weight:800;margin-top:3px}
+.prog{height:9px;background:var(--field);border-radius:99px;overflow:hidden;margin:8px 0}
+.prog > i{display:block;height:100%;background:linear-gradient(90deg,#ff5f3d,#2fe3c2);border-radius:99px;transition:width .4s}
+.hrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--bd);font-size:13.5px}
+.hrow:last-child{border-bottom:0}
+.hrow .dd{width:40px;height:40px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:12px;line-height:1.05}
+.hrow .dd small{font-size:8.5px;font-weight:700;opacity:.75;text-transform:uppercase}
+.hrow .dd.ok{background:var(--okbg);color:var(--ok)}
+.hrow .dd.mut2{background:var(--field);color:var(--ink2)}
+
+#toasts{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;align-items:center;gap:6px;width:auto;max-width:320px;pointer-events:none}
+.toast{padding:9px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:12.5px;box-shadow:var(--sh-lg);text-align:center;white-space:nowrap}
+.toast.err{background:var(--danger);color:#fff}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.2 12 3.5l8.5 6.7V20a1.5 1.5 0 0 1-1.5 1.5h-4.6v-6.2h-4.8v6.2H5A1.5 1.5 0 0 1 3.5 20Z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 6.5h12M8.5 12h12M8.5 17.5h12"/><circle cx="4" cy="6.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="4" cy="17.5" r="1.4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10.5M9.7 20V4M15.4 20v-9M21 20H3.2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="4.2"/><path d="M4.5 20.8c1.3-3.4 4.1-5.1 7.5-5.1s6.2 1.7 7.5 5.1"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 20 12l-6.5 5.5"/></symbol>
+<symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+<symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
+<symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4Z"/><path d="M12 9.5v4.2M12 16.9v.4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2.2"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 2.8V6.5M16 2.8V6.5"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h11.5a1 1 0 0 1 1 1v2"/><path d="M3.5 7.5V17A2.5 2.5 0 0 0 6 19.5h13a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 19 8.5H6A2.5 2.5 0 0 1 3.5 6"/><circle cx="16.4" cy="14" r="1.15" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18.5 16.2H5.5c1.2-1.3 1.8-2.9 1.8-5.2a4.7 4.7 0 0 1 9.4 0c0 2.3.6 3.9 1.8 5.2Z"/><path d="M10.2 19.2a1.9 1.9 0 0 0 3.6 0"/><path d="M12 4v1.4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M4 4l16 16"/><path d="M9.9 5.2A9.9 9.9 0 0 1 12 5c6 0 9.5 7 9.5 7a16.6 16.6 0 0 1-3 3.6M6.1 6.7A15.8 15.8 0 0 0 2.5 12S6 19 12 19a9.4 9.4 0 0 0 4-.9"/><path d="M9.9 9.9a2.8 2.8 0 0 0 4 4"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.8" width="10" height="18.4" rx="2.6"/><path d="M10.8 18.2h2.4"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12.5" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 12.5h17"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12h-11Z"/><path d="M8.8 10.5V6.8a3.2 3.2 0 0 1 6.4 0v3.7"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h4.2l2 2.5H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19.5H5A1.5 1.5 0 0 1 3.5 18Z"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3L20 9.2M19.5 12a7.5 7.5 0 0 1-12.8 5.3L4 14.8"/><path d="M20 4.5v4.7h-4.7M4 19.5v-4.7h4.7"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v10.5M7.5 11l4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6V4.5h5V6M6.5 6.5 7.3 20a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.8-13.5"/><path d="M10 10.5v6M14 10.5v6"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M14.5 4h4a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5h-4"/><path d="M10 7.5 6 12l4 4.5M6 12h9"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="m14.5 5.5 4 4L8 20l-4.6 1L4.5 16Z"/><path d="m12.5 7.5 4 4"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M4 6.5v4h4"/><path d="M4.8 10.5a8 8 0 1 1-.6 4"/><path d="M12 8.5V12l2.6 1.8"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2l1.2 2.3 2.6.4 1.9-1 1.4 1.4-1 1.9.4 2.6 2.3 1.2-2.3 1.2-.4 2.6 1 1.9-1.4 1.4-1.9-1-2.6.4L12 20.8l-1.2-2.3-2.6-.4-1.9 1-1.4-1.4 1-1.9-.4-2.6L3.2 12l2.3-1.2.4-2.6-1-1.9L6.3 4.9l1.9 1 2.6-.4Z"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2-2.5 3.5"/><circle cx="12" cy="16.8" r=".4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-party" viewBox="0 0 24 24"><path d="m5.2 14.4 4.4 4.4L20 8.5V4h-4.5Z"/><path d="M5.2 14.4 4 20l5.6-1.2"/><path d="m14.5 4.5.7 1.8M19 9l1.8.7M15.5 8.5 17 10M4 9.5l1.5.5M7 3.5l.8 1.6"/></symbol>
+<symbol id="i-kebab" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="18.5" r="1.4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.8 5.8v6c0 4.6 3 7.7 7.2 9.2 4.2-1.5 7.2-4.6 7.2-9.2v-6Z"/><path d="m9 11.8 2.2 2.2 4-4.2"/></symbol>
+<symbol id="i-g" viewBox="0 0 24 24"><path d="M21 12.2h-8.6V9h5.3a5.9 5.9 0 1 0-1.6 6.4l2.3 1.9A9 9 0 1 1 21 12.2Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 13.2A8.5 8.5 0 0 1 10.8 3.6a8.5 8.5 0 1 0 9.6 9.6Z"/></symbol>
+<symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.6 12.6c0-2.3 1.9-3.4 2-3.5a4.4 4.4 0 0 0-3.4-1.9c-1.4-.1-2.8.9-3.5.9s-1.9-.9-3-.8A4.6 4.6 0 0 0 4.8 9.6c-1.6 2.9-.4 7.1 1.2 9.4.8 1.1 1.7 2.4 3 2.3s1.7-.8 3.2-.8 1.9.8 3.2.8 2.2-1.1 3-2.3a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.7-4ZM14.3 5.6A4.3 4.3 0 0 0 15.3 2.5a4.4 4.4 0 0 0-2.9 1.5 4.1 4.1 0 0 0-1 3.1 3.7 3.7 0 0 0 2.9-1.5Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-spark2" viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18.5l-1.8-5.9L4.5 10.8 10.2 9Z"/></symbol>
+</defs></svg>
+
+<!-- ======================= SPLASH ======================= -->
+<section id="scr-splash">
+  <svg class="wave" viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 120 C90 60 160 170 250 110 C310 72 360 90 400 60 L400 200 L0 200 Z" fill="rgba(255,95,61,.24)"/><path d="M0 150 C100 100 170 190 260 140 C320 108 370 120 400 96 L400 200 L0 200 Z" fill="rgba(47,227,194,.22)"/></svg>
+  <div class="spl-icon"><svg class="ic" style="width:44px;height:44px;color:#fff"><use href="#i-wallet"/></svg></div>
+  <div class="spl-name">EMI Flow</div>
+  <div class="spl-tag">Soft Financial Telemetry<br>for Every Loan &amp; BNPL</div>
+  <div class="spl-foot">AS&amp;VTR STUDIO × ORBIT OS · TURSO CLOUD</div>
+</section>
+
+<!-- ======================= ONBOARDING ======================= -->
+<section id="scr-onboard" class="ob-page hidden">
+  <div style="display:flex;align-items:center;justify-content:space-between;width:100%">
+    <span class="mono-tag">● AS&amp;VTR × ORBIT v4.1</span>
+    <div style="display:flex;gap:8px">
+      <button class="ob-skip" onclick="toggleQuickTheme()" aria-label="Toggle theme">◐ Theme</button>
+      <button class="ob-skip" onclick="OB.skip()">Skip</button>
+    </div>
+  </div>
+  <div class="ob-stage">
+    <div class="ob-slide on" data-s="0">
+      <div class="ob-art"><div class="tiles3d">
+        <div class="t" style="--rot:-10deg;left:6px;top:24px;animation-delay:0s"><span aria-hidden="true">₹</span></div>
+        <div class="t" style="--rot:8deg;right:14px;top:0;animation-delay:.6s"><span aria-hidden="true">₹</span></div>
+        <div class="t" style="--rot:-6deg;right:34px;bottom:18px;animation-delay:1.2s"><span aria-hidden="true">₹</span></div>
+        <div class="t" style="--rot:12deg;left:30px;bottom:30px;animation-delay:1.8s"><span aria-hidden="true">₹</span></div>
+      </div></div>
+      <div class="ob-title">Track All Your EMIs<br><b>In One Soft Orbit</b></div>
+      <p class="ob-sub">Organize every bank loan, credit card EMI, and BNPL schedule in one calm, private workspace.</p>
+    </div>
+    <div class="ob-slide" data-s="1">
+      <div class="ob-art"><div class="calbell">
+        <div class="bellic"><svg class="ic lg"><use href="#i-bell"/></svg></div>
+        <div class="cal"><div class="ch"><span>October</span><span>2026</span></div>
+          <div class="cg"><i></i><i class="h"></i><i></i><i></i><i class="h"></i><i class="h"></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i class="h"></i><i></i><i></i></div></div>
+        <div class="due"><svg class="ic sm"><use href="#i-wallet"/></svg><div><b>₹1,200</b><span>Due in 3 days</span></div></div>
+      </div></div>
+      <div class="ob-title">Smart Due Alerts<br><b>Zero Missed Dates</b></div>
+      <p class="ob-sub">See upcoming installments at a glance and mark payments done in a single tap.</p>
+    </div>
+    <div class="ob-slide" data-s="2">
+      <div class="ob-art"><div class="bars3d"><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div></div></div>
+      <div class="ob-title">Encrypted Cloud Sync<br><b>Across Every Device</b></div>
+      <p class="ob-sub">Backed by Turso edge SQLite with PBKDF2-SHA256 security and instant JSON backups.</p>
+    </div>
+  </div>
+  <div>
+    <div class="ob-dots" id="obdots"><i class="on"></i><i></i><i></i></div>
+    <button class="pill" id="obbtn" onclick="OB.next()">Get Started <svg class="ic sm"><use href="#i-arrow"/></svg></button>
+  </div>
+</section>
+
+<!-- ======================= LOGIN ======================= -->
+<section id="scr-login" class="au-page hidden">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <button class="au-back" style="margin:0" onclick="Route.to('onboard')"><svg class="ic sm"><use href="#i-chev-l"/></svg></button>
+    <span class="mono-tag">● EMI FLOW CLOUD</span>
+    <button class="ob-skip" onclick="toggleQuickTheme()">◐ Theme</button>
+  </div>
+  <div class="au-card">
+    <div class="au-hero">
+      <h1>Welcome Back 👋</h1>
+      <p>Sign in with your mobile number or email to sync your EMIs.</p>
+    </div>
+    <label class="fl" for="li-user">Mobile Number or Email</label>
+    <input id="li-user" inputmode="email" placeholder="98765 43210 or you@example.com" autocomplete="username">
+    <label class="fl" for="li-pass">Password</label>
+    <div class="frow">
+      <input id="li-pass" type="password" placeholder="Enter your password" autocomplete="current-password">
+      <button class="ieye" type="button" onclick="UI.eye('li-pass',this)" aria-label="Show password"><svg class="ic sm"><use href="#i-eye"/></svg></button>
+    </div>
+    <div class="au-links"><span></span><button class="lk" type="button" onclick="Auth.forgotView()">Forgot password?</button></div>
+    <div id="li-forgot" class="hidden" style="margin-top:10px;padding:14px;border-radius:22px;background:var(--field)">
+      <label class="fl" style="margin-top:0">Account Email</label>
+      <input id="fg-email" type="email" placeholder="you@example.com" style="background:var(--card-solid)">
+      <label class="fl">Registered 10-Digit Mobile Number</label>
+      <input id="fg-phone" inputmode="numeric" maxlength="14" placeholder="98765 43210" style="background:var(--card-solid)">
+      <button class="btn2 wfull" style="margin-top:10px" onclick="Auth.forgotSend()">Verify &amp; Get Reset Code</button>
+      <div id="fg-code-wrap" class="hidden">
+        <label class="fl">6-Digit Reset Code</label>
+        <input id="fg-code" inputmode="numeric" maxlength="6" placeholder="123456" style="background:var(--card-solid)">
+        <label class="fl">New Password</label>
+        <input id="fg-pass" type="password" placeholder="Min 8 characters" style="background:var(--card-solid)">
+        <button class="btn2 wfull" style="margin-top:10px" onclick="Auth.resetDo()">Save New Password</button>
+      </div>
+      <div id="fg-msg" class="small mut" style="margin-top:10px"></div>
+    </div>
+    <div id="li-err" class="aerr hidden"></div>
+    <button class="pill" style="margin-top:18px" id="li-go" onclick="Auth.login()">Sign In <svg class="ic sm"><use href="#i-arrow"/></svg></button>
+    <div class="au-foot">New to EMI Flow? <b onclick="Route.to('register')">Create Account</b></div>
+  </div>
+</section>
+
+<!-- ======================= REGISTER ======================= -->
+<section id="scr-register" class="au-page hidden">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <button class="au-back" style="margin:0" onclick="Route.to('login')"><svg class="ic sm"><use href="#i-chev-l"/></svg></button>
+    <span class="mono-tag">● NEW ACCOUNT</span>
+    <button class="ob-skip" onclick="toggleQuickTheme()">◐ Theme</button>
+  </div>
+  <div class="au-card">
+    <div class="au-hero">
+      <h1>Create Account</h1>
+      <p>Private, encrypted EMI &amp; loan telemetry synced across your devices.</p>
+    </div>
+    <label class="fl" for="rg-name">Full Name</label>
+    <input id="rg-name" placeholder="Sample User" autocomplete="name">
+    <label class="fl" for="rg-phone">Mobile Number</label>
+    <div class="frow">
+      <span class="fx">+91</span>
+      <input id="rg-phone" inputmode="numeric" maxlength="14" placeholder="98765 43210" autocomplete="tel">
+    </div>
+    <label class="fl" for="rg-email">Email <span class="mut">(optional)</span></label>
+    <input id="rg-email" type="email" placeholder="you@example.com" autocomplete="email">
+    <label class="fl" for="rg-pass">Create Password</label>
+    <div class="frow">
+      <input id="rg-pass" type="password" placeholder="Min 8 characters" autocomplete="new-password">
+      <button class="ieye" type="button" onclick="UI.eye('rg-pass',this)" aria-label="Show password"><svg class="ic sm"><use href="#i-eye"/></svg></button>
+    </div>
+    <label class="chk" style="cursor:pointer">
+      <input type="checkbox" id="rg-terms" checked>
+      <span>I agree to the <a href="/terms" target="_blank" onclick="event.stopPropagation()">Terms of Use</a> &amp; <a href="/privacy" target="_blank" onclick="event.stopPropagation()">DPDP Privacy Policy</a>. EMI Flow is a personal schedule tracker (not a lender).</span>
+    </label>
+    <div id="rg-err" class="aerr hidden"></div>
+    <button class="pill" style="margin-top:18px" id="rg-go" onclick="Auth.register()">Create Account <svg class="ic sm"><use href="#i-arrow"/></svg></button>
+    <div class="au-foot">Already have an account? <b onclick="Route.to('login')">Sign In</b></div>
+  </div>
+</section>
+
+<!-- ======================= SUCCESS ======================= -->
+<section id="scr-success" class="au-page hidden" style="justify-content:center;text-align:center">
+  <div class="au-card" style="padding:36px 24px">
+    <div style="width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#ff5f3d,#ff8a4c);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 18px 38px rgba(255,95,61,.35)">
+      <svg class="ic lg"><use href="#i-party"/></svg>
+    </div>
+    <span class="mono-tag" style="margin-bottom:10px">● ACCOUNT READY</span>
+    <h1 style="font-size:28px;margin-top:6px">You're All Set! 🎉</h1>
+    <p class="mut" style="margin-top:8px;font-size:14px;line-height:1.6">Your encrypted Turso cloud ledger is active.<br>Let's add your first EMI or calculate a loan.</p>
+    <button class="pill" style="margin-top:24px" onclick="Auth.finishRegister()">Open Dashboard <svg class="ic sm"><use href="#i-arrow"/></svg></button>
+  </div>
+</section>
+
+<!-- ======================= APP ======================= -->
+<div id="app" class="hidden">
+
+  <!-- ============ HOME ============ -->
+  <section class="app-scr on" id="scr-home">
+    <header class="topbar">
+      <div class="topbar-ava" id="hava" onclick="Route.go('profile')" title="Profile">A</div>
+      <div class="grow">
+        <div class="tb-title" id="hgreet">Good Morning,</div>
+        <h1 id="hname">Sample</h1>
+        <div class="sync" id="syncrow" style="display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--mut);margin-top:1px">
+          <span class="syncdot" id="syncdot" style="width:6px;height:6px;border-radius:50%;background:#0d9f88"></span>
+          <span id="synctext">synced</span>
+        </div>
+      </div>
+      <button class="tb-ic" onclick="Calc.open()" aria-label="EMI Calculator" title="Quick EMI Calculator"><svg class="ic sm"><use href="#i-spark2"/></svg></button>
+      <button class="tb-ic" onclick="toggleQuickTheme()" aria-label="Toggle theme" title="Switch Light / Dark"><svg class="ic sm"><use href="#i-moon"/></svg></button>
+      <button class="tb-ic" onclick="Route.go('calendar')" aria-label="Calendar" title="Due Calendar"><svg class="ic sm"><use href="#i-cal"/></svg><span class="dot hidden" id="belldot"></span></button>
+    </header>
+
+    <div id="duobanner"></div>
+
+    <!-- Soft Rounded Orbit Hero Card with Circular Progress Gauge -->
+    <div class="hero grad">
+      <div class="hero-top">
+        <div class="grow">
+          <div class="hl">● ORBIT TELEMETRY · THIS MONTH</div>
+          <div class="hv" id="heroAmt">₹0</div>
+          <div class="hero-pills">
+            <span class="hero-pill" id="heroPaidPill">Paid: ₹0</span>
+            <span class="hero-pill" id="heroCountPill">0 active loans</span>
+          </div>
+        </div>
+        <div class="hero-ring" onclick="Route.go('insights')" title="View Payoff Insights" style="cursor:pointer">
+          <svg viewBox="0 0 88 88">
+            <circle cx="44" cy="44" r="36" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="8"/>
+            <circle id="heroRingArc" cx="44" cy="44" r="36" fill="none" stroke="url(#heroRingGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 226.2"/>
+            <defs>
+              <linearGradient id="heroRingGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff5f3d"/>
+                <stop offset="100%" stop-color="#2fe3c2"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="hero-ring-txt">
+            <b id="heroRingPct">0%</b>
+            <span>PAID</span>
+          </div>
+        </div>
+      </div>
+      <svg class="spark" id="heroSpark" viewBox="0 0 320 74" preserveAspectRatio="none"></svg>
+      <div class="hero-foot">
+        <button class="vlink" onclick="Edit2.open()"><svg class="ic xs"><use href="#i-plus"/></svg> Add EMI</button>
+        <button class="vlink" onclick="Calc.open()">⚡ Calculator</button>
+        <button class="vlink" onclick="Route.go('emis')">All EMIs <svg class="ic xs"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Soft 2x2 Bento Grid -->
+    <div class="hgrid">
+      <div class="htile" onclick="Route.go('calendar')">
+        <div class="htile-top"><div class="hic p"><svg class="ic sm"><use href="#i-cal"/></svg></div><span class="chip acc" style="font-size:10px;padding:3px 8px">Schedule</span></div>
+        <div class="k">Upcoming Due</div>
+        <div class="v" id="tUpcoming">₹0</div>
+        <div class="s" id="tUpcomingS">nothing due</div>
+      </div>
+      <div class="htile" onclick="Route.go('insights')">
+        <div class="htile-top"><div class="hic g"><svg class="ic sm"><use href="#i-check"/></svg></div><span class="chip ok" style="font-size:10px;padding:3px 8px">Cleared</span></div>
+        <div class="k">Paid This Month</div>
+        <div class="v" id="tPaid">₹0</div>
+        <div class="s">installments paid</div>
+      </div>
+      <div class="htile" onclick="Route.go('emis')">
+        <div class="htile-top"><div class="hic b"><svg class="ic sm"><use href="#i-list"/></svg></div><span class="chip" style="font-size:10px;padding:3px 8px">Ledger</span></div>
+        <div class="k">Active EMIs</div>
+        <div class="v" id="tActive">0</div>
+        <div class="s" id="tActiveS">in progress</div>
+      </div>
+      <div class="htile" onclick="Route.go('insights')">
+        <div class="htile-top"><div class="hic o"><svg class="ic sm"><use href="#i-wallet"/></svg></div><span class="chip warn" style="font-size:10px;padding:3px 8px">Balance</span></div>
+        <div class="k">Remaining</div>
+        <div class="v" id="tRemain">₹0</div>
+        <div class="s">total outstanding</div>
+      </div>
+    </div>
+
+    <!-- Live Upcoming & Active EMIs right on Home -->
+    <div class="sec-head">
+      <h2>Active &amp; Upcoming EMIs</h2>
+      <button class="sec-pill" onclick="Route.go('emis')">See All →</button>
+    </div>
+    <div class="emilist" id="homeList"></div>
+
+    <div class="motivate" id="motivate"></div>
+  </section>
+
+  <!-- ============ MY EMIs ============ -->
+  <section class="app-scr" id="scr-emis">
+    <header class="pgtitle">
+      <h1 class="grow">My EMIs</h1>
+      <button class="tb-ic" onclick="Calc.open()" title="EMI Calculator"><svg class="ic sm"><use href="#i-spark2"/></svg></button>
+      <button class="tb-ic" onclick="Edit2.open()" title="Add New EMI" style="background:linear-gradient(135deg,#ff5f3d,#ff8a4c);color:#fff;border:0"><svg class="ic sm"><use href="#i-plus"/></svg></button>
+    </header>
+    <div class="fsearch"><svg class="ic sm"><use href="#i-search"/></svg><input id="emiFilter" placeholder="Search by loan name or bank…" oninput="EMIs.render()" autocomplete="off"></div>
+    <div class="seg2" id="emitabs">
+      <button class="on" data-t="active" onclick="EMIs.switchTo('active')">Active</button>
+      <button data-t="upcoming" onclick="EMIs.switchTo('upcoming')">Upcoming</button>
+      <button data-t="done" onclick="EMIs.switchTo('done')">Completed</button>
+    </div>
+    <div class="emilist" id="emilist"></div>
+    <div class="fabpill"><button class="pill" onclick="Edit2.open()"><svg class="ic sm"><use href="#i-plus"/></svg> Add New EMI</button></div>
+  </section>
+
+  <!-- ============ INSIGHTS ============ -->
+  <section class="app-scr" id="scr-insights">
+    <header class="pgtitle">
+      <h1 class="grow">Insights</h1>
+      <span class="chip acc">Live Telemetry</span>
+    </header>
+
+    <div class="card bigstat">
+      <div class="k">Total EMI Payments (This Month)</div>
+      <div class="vrow"><div class="v" id="insPaid">₹0</div><span class="delta up" id="insDelta">↑ 0%</span></div>
+      <div class="chartbars" id="insBars"></div>
+    </div>
+
+    <div class="card">
+      <div class="between" style="margin-bottom:8px">
+        <h3>Category Breakdown</h3>
+        <span class="tiny mut" style="font-weight:700">BY OUTSTANDING</span>
+      </div>
+      <div class="donutrow">
+        <div class="donut"><svg width="132" height="132" viewBox="0 0 132 132" id="donutSvg"></svg>
+          <div class="dc"><b id="donutTot">₹0</b><span>remaining</span></div></div>
+        <div class="dleg" id="donutLeg"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="between" style="margin-bottom:4px">
+        <h3>Payment Velocity</h3>
+        <span class="tiny mut" style="font-weight:700">LAST 6 MONTHS</span>
+      </div>
+      <div class="trendwrap"><svg id="trendSvg" viewBox="0 0 320 110" preserveAspectRatio="none"></svg></div>
+    </div>
+
+    <div class="oknote" id="insNote"></div>
+  </section>
+
+  <!-- ============ CALENDAR ============ -->
+  <section class="app-scr" id="scr-calendar">
+    <header class="pgtitle">
+      <button class="tb-ic" onclick="Route.go('home')" aria-label="Back to Home"><svg class="ic sm"><use href="#i-chev-l"/></svg></button>
+      <h1 class="grow">Due Calendar</h1>
+      <button class="tb-ic" onclick="Edit2.open()" aria-label="Add EMI"><svg class="ic sm"><use href="#i-plus"/></svg></button>
+    </header>
+    <div class="cal">
+      <div class="calhead">
+        <button class="calnav" onclick="Cal.nav(-1)"><svg class="ic sm"><use href="#i-chev-l"/></svg></button>
+        <b id="caltitle">—</b>
+        <button class="calnav" onclick="Cal.nav(1)"><svg class="ic sm"><use href="#i-chev-r"/></svg></button>
+      </div>
+      <div class="calgrid" id="calgrid"></div>
+    </div>
+    <div class="duelist" id="duelist"></div>
+  </section>
+
+  <!-- ============ ADD / EDIT EMI ============ -->
+  <section class="app-scr" id="scr-add">
+    <header class="pgtitle">
+      <button class="tb-ic" onclick="Route.back()"><svg class="ic sm"><use href="#i-chev-l"/></svg></button>
+      <h1 class="grow" id="addTitle">Add New EMI</h1>
+    </header>
+
+    <div class="card">
+      <label class="fl" style="margin-top:0">Loan Title <span class="mut">(optional)</span></label>
+      <input id="addName" placeholder="e.g. iPhone 16 Pro, Home Loan, Car EMI">
+
+      <label class="fl">Category</label>
+      <div class="cattiles" id="addCats"></div>
+
+      <label class="fl">Bank / NBFC / BNPL Provider</label>
+      <div class="selectrow"><select id="addLender"></select></div>
+
+      <div class="row" style="gap:10px;align-items:flex-start">
+        <div class="grow">
+          <label class="fl">Monthly EMI (₹)</label>
+          <input id="addAmt" type="number" inputmode="decimal" min="1" placeholder="₹ 2,500">
+        </div>
+        <div style="width:136px">
+          <label class="fl">Tenure (Months)</label>
+          <input id="addN" type="number" inputmode="numeric" min="1" max="480" value="12" placeholder="12">
+        </div>
+      </div>
+
+      <label class="fl">First Installment Date</label>
+      <input id="addDate" type="date">
+
+      <div class="swrow">
+        <div class="t">Smart Due Date Reminder</div>
+        <label class="sw"><input type="checkbox" id="addRemind" checked><i></i></label>
+      </div>
+
+      <div id="addErr" class="aerr hidden"></div>
+      <div id="addEditWrap" class="hidden">
+        <button class="btn2 danger wfull" style="margin-top:14px" onclick="Edit2.remove()">Delete this EMI</button>
+      </div>
+      <button class="pill" style="margin-top:18px" id="addSave" onclick="Edit2.save()">Save EMI Schedule <svg class="ic sm"><use href="#i-check"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ============ PROFILE ============ -->
+  <section class="app-scr" id="scr-profile">
+    <header class="pgtitle">
+      <h1 class="grow">Profile &amp; Cloud</h1>
+      <button class="tb-ic" onclick="toggleQuickTheme()" title="Toggle Theme"><svg class="ic sm"><use href="#i-moon"/></svg></button>
+    </header>
+    <div class="pcard">
+      <div class="pava" id="pava">A</div>
+      <div class="grow">
+        <h2 id="pname">—</h2>
+        <div class="em" id="pemail">—</div>
+        <button class="editbtn" onclick="Profile.editProfile()"><svg class="ic xs"><use href="#i-pen"/></svg> Edit Name</button>
+      </div>
+    </div>
+
+    <div style="height:14px"></div>
+    <div class="mlist">
+      <button class="mrow" onclick="Calc.open()"><span class="mic"><svg class="ic sm"><use href="#i-spark2"/></svg></span><span class="mt grow">EMI &amp; Interest Calculator</span><span class="chip acc">tool</span><svg class="ic sm chev"><use href="#i-chev-r"/></svg></button>
+      <button class="mrow" onclick="Profile.payHistory()"><span class="mic"><svg class="ic sm"><use href="#i-history"/></svg></span><span class="mt grow">Payment History</span><svg class="ic sm chev"><use href="#i-chev-r"/></svg></button>
+      <button class="mrow" onclick="Profile.providers()"><span class="mic"><svg class="ic sm"><use href="#i-grid"/></svg></span><span class="mt grow">Supported Banks &amp; Lenders</span><svg class="ic sm chev"><use href="#i-chev-r"/></svg></button>
+      <button class="mrow" onclick="Sync.exportCloud()"><span class="mic"><svg class="ic sm"><use href="#i-dl"/></svg></span><span class="mt grow">Export Cloud JSON Backup</span><svg class="ic sm chev"><use href="#i-chev-r"/></svg></button>
+      <div class="mrow"><span class="mic"><svg class="ic sm"><use href="#i-bell"/></svg></span><span class="mt grow">Due Reminders</span>
+        <label class="sw"><input type="checkbox" id="swnotify"><i></i></label></div>
+      <button class="mrow" onclick="Profile.appearance()"><span class="mic"><svg class="ic sm"><use href="#i-moon"/></svg></span><span class="mt grow">Appearance</span><span class="chip" id="themechoice">Auto</span><svg class="ic sm chev"><use href="#i-chev-r"/></svg></button>
+      <button class="mrow" onclick="Profile.settings()"><span class="mic"><svg class="ic sm"><use href="#i-gear"/></svg></span><span class="mt grow">Account Settings</span><svg class="ic sm chev"><use href="#i-chev-r"/></svg></button>
+      <button class="mrow" onclick="Profile.pwaInstall()"><span class="mic"><svg class="ic sm"><use href="#i-dl"/></svg></span><span class="mt grow">Install Web / Android App</span><span class="chip ok">PWA</span><svg class="ic sm chev"><use href="#i-chev-r"/></svg></button>
+      <button class="mrow" onclick="Profile.about()"><span class="mic"><svg class="ic sm"><use href="#i-info"/></svg></span><span class="mt grow">About EMI Flow</span><svg class="ic sm chev"><use href="#i-chev-r"/></svg></button>
+    </div>
+    <button class="logout" onclick="Auth.logout()">Sign Out</button>
+    <div class="tiny mut" style="text-align:center;margin-top:14px" id="buildid"></div>
+  </section>
+</div>
+
+<!-- ============ FLOATING ROUND PILL BOTTOM NAV BAR ============ -->
+<nav class="nav hidden" id="bnav" aria-label="Main navigation">
+  <div class="navin">
+    <button class="navbtn on" data-tab="home" onclick="Route.go('home')">
+      <span class="nic"><svg class="ic"><use href="#i-home"/></svg></span>
+      <span>Home</span>
+    </button>
+    <button class="navbtn" data-tab="emis" onclick="Route.go('emis')">
+      <span class="nic"><svg class="ic"><use href="#i-list"/></svg></span>
+      <span>EMIs</span>
+    </button>
+    <button class="navplus" onclick="Edit2.open()" aria-label="Add EMI">
+      <svg class="ic lg"><use href="#i-plus"/></svg>
+    </button>
+    <button class="navbtn" data-tab="insights" onclick="Route.go('insights')">
+      <span class="nic"><svg class="ic"><use href="#i-chart"/></svg></span>
+      <span>Insights</span>
+    </button>
+    <button class="navbtn" data-tab="profile" onclick="Route.go('profile')">
+      <span class="nic"><svg class="ic"><use href="#i-user"/></svg></span>
+      <span>Profile</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ DETAIL SHEET ============ -->
+<div class="ov" id="ov-detail"><div class="sheet">
+  <div class="grab"></div>
+  <div class="row"><h2 class="grow" id="dt-title">EMI</h2>
+    <button class="tb-ic" onclick="UI.closeOv('ov-detail')"><svg class="ic sm"><use href="#i-x"/></svg></button></div>
+  <div id="dt-body"></div>
+</div></div>
+
+<!-- ============ GENERIC SHEET ============ -->
+<div class="ov" id="ov-gen"><div class="sheet">
+  <div class="grab"></div>
+  <div class="row"><h2 class="grow" id="gen-title">—</h2>
+    <button class="tb-ic" onclick="UI.closeOv('ov-gen')"><svg class="ic sm"><use href="#i-x"/></svg></button></div>
+  <div id="gen-body"></div>
+</div></div>
+
+<!-- ============ CONFIRM ============ -->
+<div class="ov" id="ov-confirm" style="align-items:center"><div class="sheet" style="max-width:380px;border-radius:28px;margin-bottom:18dvh">
+  <h2 id="cf-title">Are you sure?</h2>
+  <p class="mut small" id="cf-text" style="margin-top:6px"></p>
+  <div class="row" style="margin-top:18px;gap:10px">
+    <button class="btn2 grow" onclick="UI.closeOv('ov-confirm')">Cancel</button>
+    <button class="btn2 danger grow" id="cf-ok">Confirm</button>
+  </div>
+</div></div>
+
+<div id="toasts"></div>
+
+<script src="/lenders.js"></script>
+<script>
+/* ============================================================
+   EMIFlow v2.0 core — state · api · sync · emi engine
+   ============================================================ */
+'use strict';
+
+const CATS = [
+  {id:'personal', n:'Loan',     ic:'briefcase', c:'#ff5f3d'},
+  {id:'consumer', n:'Phone',    ic:'phone',     c:'#2fe3c2'},
+  {id:'bnpl',     n:'Shopping', ic:'bag',       c:'#ff8a4c'},
+  {id:'other',    n:'Other',    ic:'folder',    c:'#64748b'},
+];
+const CAT_ALIAS = {bike:'personal', car:'personal', home:'personal', card:'other', shopping:'bnpl', phone:'consumer'};
+const LENDERS = [
+  {id:'bajaj',    n:'Bajaj Finserv', c:'#2563eb'},
+  {id:'paytm',    n:'Paytm',         c:'#002972'},
+  {id:'phonepe',  n:'PhonePe',       c:'#5f259f'},
+  {id:'gpay',     n:'Google Pay',    c:'#1a73e8'},
+  {id:'cred',     n:'CRED',          c:'#0f0f0f'},
+  {id:'amazonpay',n:'Amazon Pay',    c:'#232f3e'},
+  {id:'navi',     n:'Navi',          c:'#7c3aed'},
+  {id:'kreditbee',n:'KreditBee',     c:'#2563eb'},
+  {id:'moneyview',n:'MoneyView',     c:'#16a34a'},
+  {id:'lazypay',  n:'LazyPay',       c:'#e11d48'},
+  {id:'simpl',    n:'Simpl',         c:'#8524e0'},
+  {id:'hdfc',     n:'HDFC Bank',     c:'#004c8f'},
+  {id:'icici',    n:'ICICI Bank',    c:'#ab1f24'},
+  {id:'sbi',      n:'SBI',           c:'#280071'},
+  {id:'axis',     n:'Axis Bank',     c:'#a51d2b'},
+  {id:'snapmint', n:'Snapmint',      c:'#1e7145'},
+  {id:'iblmoney', n:'IBL Money',     c:'#d92b2b'},
+  {id:'branch',   n:'Branch',        c:'#16295c'},
+  {id:'other',    n:'Other',         c:'#64748b'},
+];
+const LMAP = Object.fromEntries(LENDERS.map(l => [l.id, l]));
+const CMAP = Object.fromEntries(CATS.map(c => [c.id, c]));
+const APP_VERSION = '4.1.0';
+
+/* ---------------- tiny utils ---------------- */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic = (n, cls = 'ic') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const fmtINR = (n) => '₹' + Number(n || 0).toLocaleString('en-IN', {maximumFractionDigits: 0});
+const fmtINR2 = (n) => '₹' + Number(n || 0).toLocaleString('en-IN', {maximumFractionDigits: 2});
+const pad = (x) => String(x).padStart(2, '0');
+const ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => ymd(new Date());
+const parseYmd = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+const addMonths = (d, n) => { const o = new Date(d.getFullYear(), d.getMonth() + n, 1); o.setDate(Math.min(d.getDate(), new Date(o.getFullYear(), o.getMonth() + 1, 0).getDate())); return o; };
+const prettyDate = (s) => parseYmd(s).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'});
+const prettyDay = (s) => parseYmd(s).toLocaleDateString('en-IN', {day: 'numeric', month: 'short'});
+const cmpYmd = (a, b) => a < b ? -1 : a > b ? 1 : 0;
+const vib = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch {} };
+
+let _toastTimer = null;
+function toast(msg, err) {
+  const host = $('#toasts'); if (!host) return;
+  host.innerHTML = '';
+  if (_toastTimer) clearTimeout(_toastTimer);
+  const t = document.createElement('div');
+  t.className = 'toast' + (err ? ' err' : ''); t.textContent = msg;
+  host.appendChild(t);
+  _toastTimer = setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity .25s'; setTimeout(() => t.remove(), 260); }, 1700);
+}
+/* animated money counter */
+function countUp(el, target, prefix = '₹') {
+  if (!el) return;
+  if (Store.s.meta.anim === false || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = prefix + Number(target).toLocaleString('en-IN', {maximumFractionDigits: 0}); return; }
+  const t0 = performance.now(), dur = 750;
+  const step = (t) => {
+    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = prefix + Math.round(target * e).toLocaleString('en-IN', {maximumFractionDigits: 0});
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function confirmBox(title, text, onOk) {
+  $('#cf-title').textContent = title; $('#cf-text').textContent = text;
+  const ok = $('#cf-ok');
+  ok.onclick = () => { UI.closeOv('ov-confirm'); onOk(); };
+  UI.openOv('ov-confirm');
+}
+
+/* ---------------- persistent store ---------------- */
+const Store = {
+  ls: 'emiflow.v2',
+  s: { token: null, user: null, emis: {}, cursor: 0, meta: {theme:'system', anim:true, notify:false}, lastSync: 0, outbox: [], notifiedOn: '', onboarded: false },
+  load() {
+    try {
+      const d = JSON.parse(localStorage.getItem(this.ls));
+      if (d && typeof d === 'object') Object.assign(this.s, d);
+      if (this.s.demo && !this.s.token) { this.s.demo = false; this.s.emis = {}; this.s.user = null; }
+    } catch {}
+  },
+  save() { try { localStorage.setItem(this.ls, JSON.stringify(this.s)); } catch {} },
+  reset() { try { localStorage.removeItem(this.ls); } catch {} this.s = { token: null, user: null, emis: {}, cursor: 0, meta: {theme:'system', anim:true, notify:false}, lastSync: 0, outbox: [], notifiedOn: '' }; },
+};
+Store.load();
+
+/* ---------------- api ---------------- */
+function api(path, opts = {}) {
+  const h = {'content-type': 'application/json', ...(opts.headers || {})};
+  if (Store.s.token) h.authorization = 'Bearer ' + Store.s.token;
+  return fetch('/api' + path, {...opts, headers: h}).then(async (r) => {
+    let d = {}; try { d = await r.json(); } catch {}
+    if (r.status === 401 && Store.s.token) { Auth.sessionExpired(); }
+    return {...d, _status: r.status};
+  }).catch(() => ({ok: false, error: 'network', _status: 0}));
+}
+
+/* ---------------- EMI engine ---------------- */
+const EMI = {
+  normalize(d) {
+    return {
+      v: 1, id: d.id, name: String(d.name || 'Untitled EMI').slice(0, 60),
+      lender: LMAP[d.lender] ? d.lender : 'other',
+      cat: CMAP[d.cat] ? d.cat : (CAT_ALIAS[d.cat] || 'other'),
+      amt: Math.max(0, Number(d.amt) || 0),
+      n: Math.max(1, Math.min(480, Math.round(Number(d.n) || 1))),
+      paid: Math.max(0, Math.min(Math.round(Number(d.paid) || 0), Math.round(Number(d.n) || 1))),
+      firstDue: /^\d{4}-\d{2}-\d{2}$/.test(d.firstDue || '') ? d.firstDue : today(),
+      autopay: !!d.autopay,
+      remind: Number(d.remind) || 0,
+      notes: String(d.notes || '').slice(0, 240),
+      paidDates: Array.isArray(d.paidDates) ? d.paidDates.slice(-60) : [],
+      createdAt: d.createdAt || Date.now(), updatedAt: d.updatedAt || Date.now(),
+    };
+  },
+  installmentDate(e, i) { return ymd(addMonths(parseYmd(e.firstDue), i)); },
+  statusOf(e) {
+    const t = today();
+    const rows = [];
+    for (let i = 0; i < e.n; i++) {
+      const dt = this.installmentDate(e, i);
+      rows.push({i, date: dt, state: i < e.paid ? 'paid' : (cmpYmd(dt, t) < 0 ? 'overdue' : 'due')});
+    }
+    return rows;
+  },
+  nextDue(e) { const r = this.statusOf(e).find(x => x.state !== 'paid'); return r || null; },
+  overdueCount(e) { return this.statusOf(e).filter(x => x.state === 'overdue').length; },
+  outstanding(e) { return (e.n - e.paid) * e.amt; },
+  progress(e) { return Math.round((e.paid / e.n) * 100); },
+  active(e) { return e.paid < e.n; },
+  dueInWindow(e, days) {
+    const nd = this.nextDue(e); if (!nd) return null;
+    const diff = Math.round((parseYmd(nd.date) - parseYmd(today())) / 86400000);
+    return diff <= days ? {date: nd.date, in: diff, amt: e.amt} : null;
+  },
+  /* due occurrences (unpaid) within [ym, ym] month strings */
+  duesInMonth(ymStr) {
+    const out = [];
+    for (const e of Object.values(Store.s.emis)) {
+      if (e.deleted || !EMI.active(e)) continue;
+      for (const r of EMI.statusOf(e)) {
+        if (r.state === 'paid') continue;
+        if (r.date.startsWith(ymStr)) out.push({emi: e, date: r.date, state: r.state});
+      }
+    }
+    return out;
+  },
+  monthOutflow(ymStr) { return this.duesInMonth(ymStr).reduce((s, d) => s + d.emi.amt, 0); },
+  paidInMonth(ymStr) {
+    let sum = 0;
+    for (const e of Object.values(Store.s.emis)) {
+      if (e.deleted) continue;
+      for (const d of (e.paidDates || [])) if (d.startsWith(ymStr)) sum += e.amt;
+    }
+    return sum;
+  },
+  upcomingSoon() { // next installment within 3 days
+    const out = [];
+    for (const e of Object.values(Store.s.emis)) {
+      if (e.deleted || !EMI.active(e)) continue;
+      const nd = this.nextDue(e);
+      if (nd) { const diff = Math.round((parseYmd(nd.date) - parseYmd(today())) / 86400000); if (diff <= 3) out.push({emi: e, date: nd.date, in: diff, amt: e.amt}); }
+    }
+    return out.sort((a, b) => a.date < b.date ? -1 : 1);
+  },
+  summary() {
+    const all = Object.values(Store.s.emis).filter(e => !e.deleted);
+    const act = all.filter(e => this.active(e));
+    const t = today(), ym = t.slice(0, 7);
+    const overdue = act.reduce((s, e) => s + this.overdueCount(e) * e.amt, 0);
+    const dueThisMonth = act.reduce((s, e) => {
+      const r = this.statusOf(e).find(x => x.state !== 'paid' && x.date.startsWith(ym));
+      return s + (r ? e.amt : 0);
+    }, 0);
+    const paidThisMonth = all.reduce((s, e) => s + (e.paidDates || []).filter(d => d.startsWith(ym)).length * e.amt, 0);
+    const outstanding = act.reduce((s, e) => s + this.outstanding(e), 0);
+    let next = null;
+    for (const e of act) { const nd = this.nextDue(e); if (nd && (!next || nd.date < next.date)) next = {date: nd.date, amt: e.amt, emi: e}; }
+    const monthlyTotal = act.reduce((s, e) => s + e.amt, 0);
+    return {count: act.length, overdue, dueThisMonth, paidThisMonth, outstanding, monthlyTotal, next, total: all.length};
+  },
+  projection(months = 6) {
+    const out = []; const now = new Date();
+    for (let i = 0; i < months; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+      const ymStr = ymd(d).slice(0, 7);
+      out.push({ym: ymStr, label: d.toLocaleDateString('en-IN', {month: 'short'}), amt: this.monthOutflow(ymStr)});
+    }
+    return out;
+  },
+  byLender() {
+    const m = {};
+    for (const e of Object.values(Store.s.emis)) {
+      if (e.deleted || !this.active(e)) continue;
+      (m[e.lender] = m[e.lender] || {amt: 0, count: 0});
+      m[e.lender].amt += this.outstanding(e); m[e.lender].count++;
+    }
+    return Object.entries(m).map(([id, v]) => ({lender: LMAP[id] || LMAP.other, ...v})).sort((a, b) => b.amt - a.amt);
+  },
+  byCat() {
+    const m = {};
+    for (const e of Object.values(Store.s.emis)) {
+      if (e.deleted || !this.active(e)) continue;
+      m[e.cat] = (m[e.cat] || 0) + this.outstanding(e);
+    }
+    return Object.entries(m).map(([id, amt]) => ({cat: CMAP[id] || CMAP.other, amt})).sort((a, b) => b.amt - a.amt);
+  },
+};
+
+/* ---------------- sync ---------------- */
+const Sync = {
+  busy: false,
+  statusUI(state, txt) {
+    const dot = $('#syncdot'), t = $('#synctext'), t2 = $('#syncline2');
+    if (dot) dot.className = 'syncdot' + state;
+    if (t) t.textContent = txt;
+    if (t2) t2.textContent = txt + (Store.s.lastSync ? ' · ' + new Date(Store.s.lastSync).toLocaleTimeString('en-IN', {hour: '2-digit', minute: '2-digit'}) : '');
+  },
+  queued: false, _promise: null,
+  full(force) {
+    if (!Store.s.token) return Promise.resolve();
+    if (this.busy) { this.queued = true; return this._promise || Promise.resolve(); }
+    if (navigator.onLine === false) { this.statusUI(' off', 'offline — changes queued'); return Promise.resolve(); }
+    this.busy = true; this.statusUI('', 'syncing…');
+    this._promise = (async () => {
+      let ok = await this.push() && await this.pull();
+      while (this.queued || (ok && Store.s.outbox.length > 0)) {
+        this.queued = false;
+        ok = await this.push() && await this.pull();
+        if (!ok) break;
+      }
+      this.busy = false;
+      const pending = Store.s.outbox.length;
+      if (ok) { Store.s.lastSync = Date.now(); Store.save(); this.statusUI(' on', pending ? pending + ' pending' : 'all synced'); }
+      else this.statusUI(' off', 'offline — changes queued');
+      Render.all();
+    })();
+    return this._promise;
+  },
+  async push() {
+    if (!Store.s.outbox.length) return true;
+    const batch = Store.s.outbox.slice(0, 200);
+    const r = await api('/sync', {method: 'POST', body: JSON.stringify({changes: batch, cursor: Store.s.cursor})});
+    if (r._status === 200 && r.ok) {
+      const ids = new Set(batch.map(c => c.id + ':' + c.updatedAt));
+      Store.s.outbox = Store.s.outbox.filter(c => !ids.has(c.id + ':' + c.updatedAt));
+      for (const c of (r.changes || [])) {
+        if (c.deleted) delete Store.s.emis[c.id];
+        else Store.s.emis[c.id] = EMI.normalize({...c.json, id: c.id, updatedAt: c.updatedAt || c.updated_at});
+      }
+      Store.s.cursor = Math.max(Store.s.cursor, r.cursor || 0);
+      Store.save(); return true;
+    }
+    return r._status === 0;
+  },
+  async pull() {
+    const r = await api('/sync?cursor=' + encodeURIComponent(Store.s.cursor));
+    if (!(r._status === 200 && r.ok)) return false;
+    for (const c of r.changes) {
+      if (c.deleted) delete Store.s.emis[c.id];
+      else Store.s.emis[c.id] = EMI.normalize({...c.json, id: c.id, updatedAt: c.updatedAt});
+    }
+    Store.s.cursor = r.cursor || Store.s.cursor;
+    Store.save(); return true;
+  },
+  queueLocal(doc) { // local-first write + outbox
+    doc.updatedAt = Date.now();
+    Store.s.emis[doc.id] = doc;
+    Store.s.outbox.push({id: doc.id, json: doc, updatedAt: doc.updatedAt, deleted: !!doc.deleted});
+    if (Store.s.outbox.length > 600) Store.s.outbox = Store.s.outbox.slice(-600);
+    Store.save();
+  },
+  async saveMeta(meta) {
+    Store.s.meta = {...Store.s.meta, ...meta}; Store.save();
+    Render.profile();
+    await api('/meta', {method: 'POST', body: JSON.stringify({json: Store.s.meta})});
+  },
+  async exportCloud() {
+    if (Store.s.demo) {
+      const dump = {exported_at: new Date().toISOString(), app: 'EMIFlow (demo)', emis: Object.values(Store.s.emis), meta: Store.s.meta};
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(dump, null, 2)], {type: 'application/json'}));
+      a.download = 'emiflow-demo-' + today() + '.json'; a.click();
+      return toast('Demo backup downloaded');
+    }
+    const r = await fetch('/api/account/export', {headers: {authorization: 'Bearer ' + Store.s.token}});
+    if (!r.ok) return toast('Export failed', true);
+    const blob = await r.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'emiflow-backup-' + today() + '.json'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    toast('Backup downloaded');
+  },
+};
+
+/* ---------------- reminders ---------------- */
+const Remind = {
+  async check() {
+    if (!Store.s.meta.notify || typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+    const t = today(); if (Store.s.notifiedOn === t) return;
+    const msgs = [];
+    for (const e of Object.values(Store.s.emis)) {
+      if (e.deleted || !EMI.active(e)) continue;
+      const w = EMI.dueInWindow(e, Math.max(e.remind, 0));
+      if (w && w.in >= 0) msgs.push(`${fmtINR(w.amt)} · ${e.name} — due ${w.in === 0 ? 'today' : w.in === 1 ? 'tomorrow' : 'in ' + w.in + ' days'}${w.in < 0 ? ' (OVERDUE)' : ''}`);
+    }
+    if (msgs.length) {
+      try { new Notification('EMIFlow — ' + msgs.length + ' payment' + (msgs.length > 1 ? 's' : '') + ' coming up', {body: msgs.slice(0, 3).join('\n'), icon: '/icons/icon-192.png'}); } catch {}
+      Store.s.notifiedOn = t; Store.save();
+    }
+  },
+  banner() {
+    const host = $('#duobanner'); if (!host) return;
+    const urgent = [];
+    for (const e of Object.values(Store.s.emis)) {
+      if (e.deleted || !EMI.active(e)) continue;
+      const od = EMI.overdueCount(e);
+      if (od > 0) urgent.push({e, txt: `${e.name} — ${od} overdue (${fmtINR(od * e.amt)})`, act: 'pay', id: e.id});
+      else { const w = EMI.dueInWindow(e, 2); if (w && w.in >= 0) urgent.push({e, txt: `${e.name} — ${fmtINR(w.amt)} due ${w.in === 0 ? 'today' : 'tomorrow'}${e.autopay ? ' · autopay' : ''}`, act: 'pay', id: e.id}); }
+    }
+    if (!urgent.length) { host.innerHTML = ''; return; }
+    const u = urgent.sort((a, b) => a.e.name.localeCompare(b.e.name))[0];
+    host.innerHTML = `<div class="banner">${ic('alert', 'ic sm')}<span class="grow">${esc(u.txt)}</span>
+      <button class="bpay" onclick="Detail.open('${u.id}')">Pay →</button></div>`;
+  },
+};
+
+/* ============================================================
+   EMI Flow v4.1 — Soft Rounded Orbit × AS&VTR UI + Cloud Auth
+   ============================================================ */
+'use strict';
+
+/* ---------------- shared UI ---------------- */
+const UI = {
+  openOv(id) { $('#' + id).classList.add('on'); document.body.style.overflow = 'hidden'; },
+  closeOv(id) { $('#' + id).classList.remove('on'); document.body.style.overflow = ''; },
+  eye(inputId, btn) {
+    const i = $('#' + inputId);
+    const show = i.type === 'password';
+    i.type = show ? 'text' : 'password';
+    btn.innerHTML = ic(show ? 'eyeoff' : 'eye', 'ic sm');
+  },
+};
+document.querySelectorAll('.ov').forEach(ov => ov.addEventListener('click', (e) => { if (e.target === ov) UI.closeOv(ov.id); }));
+
+function lenderTile(id, cls) {
+  const L = LMAP[id] || LMAP.other;
+  const icn = LENDER_ICONS[id];
+  if (icn) return `<img class="${cls}" src="${icn}" alt="${esc(L.n)}" loading="lazy">`;
+  return `<div class="${cls} ph" style="background:${L.c}">${esc(L.n.slice(0, 2).toUpperCase())}</div>`;
+}
+
+
+function confirmBox(title, text, onOk) {
+  $('#cf-title').textContent = title; $('#cf-text').textContent = text;
+  $('#cf-ok').onclick = () => { UI.closeOv('ov-confirm'); onOk(); };
+  UI.openOv('ov-confirm');
+}
+
+/* ---------------- router ---------------- */
+const Route = {
+  cur: 'home',
+  to(name) {
+    ['scr-splash','scr-onboard','scr-login','scr-register','scr-success'].forEach(id => $('#' + id).classList.add('hidden'));
+    $('#app').classList.add('hidden'); $('#bnav').classList.add('hidden');
+    if (name === 'app') {
+      $('#app').classList.remove('hidden'); $('#bnav').classList.remove('hidden');
+      this.go(this.cur === 'add' ? 'home' : this.cur);
+      return;
+    }
+    const el = $('#scr-' + name);
+    if (el) el.classList.remove('hidden');
+    window.scrollTo(0, 0);
+  },
+  go(tab, hideNav) {
+    this.cur = tab;
+    document.querySelectorAll('.app-scr').forEach(s => s.classList.remove('on'));
+    const scr = $('#scr-' + tab); if (scr) scr.classList.add('on');
+    document.querySelectorAll('.navbtn').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+    $('#bnav').classList.toggle('hidden', !!hideNav);
+    if (tab === 'home') Render.home();
+    if (tab === 'emis') EMIs.render();
+    if (tab === 'insights') Render.insights();
+    if (tab === 'calendar') Cal.render();
+    if (tab === 'profile') Render.profile();
+    window.scrollTo(0, 0);
+  },
+  back() { this.go('emis'); },
+};
+
+/* ---------------- onboarding ---------------- */
+const OB = {
+  i: 0,
+  show(n) {
+    this.i = n;
+    document.querySelectorAll('.ob-slide').forEach(s => s.classList.toggle('on', +s.dataset.s === n));
+    document.querySelectorAll('#obdots i').forEach((d, j) => d.classList.toggle('on', j === n));
+    $('#obbtn').innerHTML = (n === 2 ? "Continue to Sign In " : (n === 0 ? 'Get Started ' : 'Next ')) + ic('arrow', 'ic sm');
+  },
+  next() { this.i >= 2 ? this.done() : this.show(this.i + 1); },
+  skip() { this.done(); },
+  done() {
+    Store.s.onboarded = true; Store.save();
+    Route.to(Store.s.token ? 'app' : 'login');
+  },
+};
+
+/* ---------------- auth ---------------- */
+function normalizePhone(raw) {
+  const d = String(raw || '').replace(/\D/g, '');
+  if (d.length === 12 && d.startsWith('91')) return d.slice(2);
+  if (d.length === 11 && d.startsWith('0')) return d.slice(1);
+  return d;
+}
+
+const Auth = {
+  pendingUser: null,
+  err(id, msg) { const e = $('#' + id); if (!e) return; e.textContent = msg; e.classList.toggle('hidden', !msg); },
+  async login() {
+    let ident = ($('#li-user').value || '').trim().toLowerCase();
+    const pass = $('#li-pass').value || '';
+    this.err('li-err', '');
+    if (!ident.includes('@')) {
+      const p = normalizePhone(ident);
+      if (p.length !== 10) return this.err('li-err', 'Enter a valid 10-digit mobile number or email address.');
+      ident = p;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ident)) {
+      return this.err('li-err', 'Enter a valid mobile number or email address.');
+    }
+    if (pass.length < 8) return this.err('li-err', 'Password must be at least 8 characters.');
+    const btn = $('#li-go'); btn.disabled = true; btn.textContent = 'Signing in…';
+    const r = await api('/auth/login', {method: 'POST', body: JSON.stringify({email: ident, password: pass})});
+    btn.disabled = false; btn.innerHTML = 'Sign In ' + ic('arrow', 'ic sm');
+    if (!r.ok) {
+      const M = {
+        bad_credentials: 'Incorrect mobile/email or password.',
+        rate_limited: 'Too many attempts — please wait a few minutes.',
+        network: 'Network error — check your connection.'
+      };
+      return this.err('li-err', M[r.error] || ('Sign in failed (' + (r.error || r._status) + ')'));
+    }
+    Store.s.demo = false;
+    Store.s.token = r.token; Store.s.user = r.user; Store.s.emis = {}; Store.s.cursor = 0; Store.save();
+    toast('Welcome back, ' + (r.user.name || 'Friend').split(' ')[0] + '!');
+    this.enterApp();
+    Sync.full();
+  },
+  async register() {
+    const name = ($('#rg-name').value || '').trim();
+    const phone = normalizePhone($('#rg-phone').value);
+    const email = ($('#rg-email').value || '').trim().toLowerCase();
+    const pass = $('#rg-pass').value || '';
+    const terms = $('#rg-terms').checked;
+    this.err('rg-err', '');
+    if (name.length < 2) return this.err('rg-err', 'Please enter your full name.');
+    if (phone.length !== 10) return this.err('rg-err', 'Enter a valid 10-digit mobile number.');
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return this.err('rg-err', 'Please enter a valid email address.');
+    if (pass.length < 8) return this.err('rg-err', 'Password must be at least 8 characters.');
+    if (!terms) return this.err('rg-err', 'Please agree to the Terms & Privacy Policy.');
+    const btn = $('#rg-go'); btn.disabled = true; btn.textContent = 'Creating Account…';
+    const finalEmail = email || ('user' + phone + '@emiflow.local');
+    const r = await api('/auth/register', {method: 'POST', body: JSON.stringify({name, email: finalEmail, phone, password: pass})});
+    btn.disabled = false; btn.innerHTML = 'Create Account ' + ic('arrow', 'ic sm');
+    if (!r.ok) {
+      const M = {
+        email_taken: 'An account already exists with this mobile/email — please Sign In.',
+        bad_phone: 'Please enter a valid 10-digit mobile number.',
+        rate_limited: 'Too many attempts — wait a moment.',
+        network: 'Network error — check your connection.'
+      };
+      return this.err('rg-err', M[r.error] || ('Could not create account (' + (r.error || r._status) + ')'));
+    }
+    Store.s.demo = false;
+    Store.s.token = r.token; Store.s.user = r.user; Store.s.emis = {}; Store.s.cursor = 0; Store.save();
+    this.pendingUser = r.user;
+    Route.to('success');
+    try { fetch('/api/analytics', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({e: 'auth', s: 'register'})}); } catch {}
+  },
+  finishRegister() {
+    this.enterApp();
+    toast('Account synced — add your first EMI!');
+    Sync.full();
+  },
+  enterApp() {
+    Route.cur = 'home';
+    Route.to('app');
+    Render.all();
+    Sync.statusUI('', 'syncing…');
+    Sync.full();
+    Remind.check();
+  },
+  forgotView(show = true) {
+    $('#li-forgot').classList.toggle('hidden', !show);
+    if (show) $('#li-forgot').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  },
+  async forgotSend() {
+    const email = ($('#fg-email').value || '').trim().toLowerCase();
+    const phone = normalizePhone($('#fg-phone')?.value || '');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return $('#fg-msg').textContent = 'Enter a valid account email.';
+    if (phone.length !== 10) return $('#fg-msg').textContent = 'Enter your registered 10-digit mobile number.';
+    $('#fg-msg').textContent = 'Verifying email & mobile…';
+    const r = await api('/auth/forgot-password', {method: 'POST', body: JSON.stringify({email, phone})});
+    if (r.ok) {
+      $('#fg-code-wrap').classList.remove('hidden');
+      $('#fg-msg').innerHTML = r.code ? `Verified! Your 6-digit reset code is: <b>${esc(r.code)}</b>` : 'Reset code generated.';
+      if (r.code) $('#fg-code').value = r.code;
+    } else $('#fg-msg').textContent = 'Email and mobile number did not match an account.';
+  },
+  async resetDo() {
+    const email = ($('#fg-email').value || '').trim().toLowerCase();
+    const code = ($('#fg-code').value || '').trim(), pass = $('#fg-pass').value || '';
+    if (code.length !== 6) return $('#fg-msg').textContent = 'Enter the 6-digit code.';
+    if (pass.length < 8) return $('#fg-msg').textContent = 'New password must be 8+ characters.';
+    const r = await api('/auth/reset-password', {method: 'POST', body: JSON.stringify({email, code, password: pass})});
+    if (r.ok) { $('#fg-msg').textContent = 'Password updated! Sign in with your new password.'; setTimeout(() => this.forgotView(false), 1000); }
+    else $('#fg-msg').textContent = 'Invalid or expired reset code.';
+  },
+  sessionExpired() {
+    if (!Store.s.token) return;
+    Store.s.token = null; Store.save();
+    toast('Session expired — please sign in again', true);
+    Route.to('login');
+  },
+  logout() {
+    confirmBox('Sign out?', 'Your EMIs remain safely synced in your Turso cloud account.', async () => {
+      await api('/auth/logout', {method: 'POST'});
+      Store.s.token = null; Store.s.demo = false; Store.save();
+      Route.to('login'); toast('Signed out');
+    });
+  },
+  deleteAccount() {
+    $('#gen-title').textContent = 'Delete Account';
+    $('#gen-body').innerHTML = `
+      <p class="small mut" style="line-height:1.6">This permanently deletes your EMI Flow account and all cloud-synced schedules from Turso. Enter your password to confirm:</p>
+      <label class="fl">Current Password</label>
+      <input id="del-pass" type="password" placeholder="Enter your password">
+      <div id="del-err" class="aerr hidden"></div>
+      <div class="row" style="gap:10px;margin-top:16px">
+        <button class="btn2 grow" onclick="UI.closeOv('ov-gen')">Cancel</button>
+        <button class="btn2 danger grow" onclick="Auth.confirmDelete()">Delete Permanently</button>
+      </div>`;
+    UI.openOv('ov-gen');
+  },
+  async confirmDelete() {
+    const pw = ($('#del-pass') ? $('#del-pass').value : '');
+    if (pw.length < 8) { const e = $('#del-err'); e.textContent = 'Enter your password.'; e.classList.remove('hidden'); return; }
+    const r = await api('/account/delete', {method: 'POST', body: JSON.stringify({password: pw})});
+    if (!r.ok) { const e = $('#del-err'); e.textContent = 'Incorrect password.'; e.classList.remove('hidden'); return; }
+    UI.closeOv('ov-gen');
+    Store.reset();
+    Route.to('login');
+    toast('Account deleted');
+  }
+};
+
+// Enter key support on Auth inputs
+['li-user', 'li-pass'].forEach(id => {
+  const el = $('#' + id);
+  if (el) el.addEventListener('keydown', (e) => { if (e.key === 'Enter') Auth.login(); });
+});
+['rg-name', 'rg-phone', 'rg-email', 'rg-pass'].forEach(id => {
+  const el = $('#' + id);
+  if (el) el.addEventListener('keydown', (e) => { if (e.key === 'Enter') Auth.register(); });
+});
+
+/* ---------------- EMI card renderer helper ---------------- */
+function renderEmiRow(e) {
+  const t = today();
+  const nd = EMI.nextDue(e);
+  const od = EMI.overdueCount(e);
+  const prog = EMI.progress(e);
+  let st, cls;
+  if (!EMI.active(e)) { st = 'Completed'; cls = 'ok'; }
+  else if (od) { st = od + ' overdue'; cls = 'bad'; }
+  else if (nd) {
+    const diff = Math.round((parseYmd(nd.date) - parseYmd(t)) / 86400000);
+    st = diff === 0 ? 'Due today' : diff === 1 ? 'Due tomorrow' : diff <= 3 ? 'In ' + diff + ' days' : 'Next · ' + prettyDay(nd.date);
+    cls = diff <= 3 ? 'warn' : 'mut';
+  } else { st = '—'; cls = 'mut'; }
+  return `<div class="emirow" onclick="Detail.open('${e.id}')">
+    ${lenderTile(e.lender, 'logo')}
+    <div class="grow">
+      <div class="t">${esc(e.name)}</div>
+      <div class="s">${esc((LMAP[e.lender] || LMAP.other).n)} · ${e.paid}/${e.n} paid (${prog}%)</div>
+      <div class="mini-prog"><i style="width:${prog}%"></i></div>
+    </div>
+    <div style="text-align:right">
+      <div class="amt">${fmtINR(e.amt)}</div>
+      <div class="st ${cls}">${st}</div>
+    </div>
+  </div>`;
+}
+
+/* ---------------- my EMIs (tabs) ---------------- */
+const EMIs = {
+  tab: 'active',
+  switchTo(t) {
+    this.tab = t;
+    document.querySelectorAll('#emitabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+    this.render();
+  },
+  render() {
+    const t = today();
+    const all = Object.values(Store.s.emis).filter(e => !e.deleted);
+    const started = (e) => e.paid > 0 || cmpYmd(e.firstDue, t) <= 0;
+    const q = ($('#emiFilter') ? $('#emiFilter').value : '').trim().toLowerCase();
+    const match = (e) => !q || (e.name + ' ' + ((LMAP[e.lender] || {}).n || '')).toLowerCase().includes(q);
+    const groups = {
+      active: all.filter(e => started(e) && EMI.active(e) && match(e)),
+      upcoming: all.filter(e => !started(e) && match(e)),
+      done: all.filter(e => !EMI.active(e) && match(e)),
+    };
+    document.querySelector('#emitabs [data-t=active]').textContent = `Active (${groups.active.length})`;
+    document.querySelector('#emitabs [data-t=upcoming]').textContent = `Upcoming (${groups.upcoming.length})`;
+    document.querySelector('#emitabs [data-t=done]').textContent = `Done (${groups.done.length})`;
+    const list = groups[this.tab].sort((a, b) => {
+      const da = (EMI.nextDue(a) || {date: a.firstDue}).date, db2 = (EMI.nextDue(b) || {date: b.firstDue}).date;
+      return da < db2 ? -1 : 1;
+    });
+    $('#emilist').innerHTML = list.length ? list.map(renderEmiRow).join('') : `<div class="card" style="text-align:center;padding:34px 20px">
+      <div style="width:58px;height:58px;border-radius:50%;background:var(--acc-soft);color:var(--acc);display:flex;align-items:center;justify-content:center;margin:0 auto 12px">${ic('wallet', 'ic lg')}</div>
+      <h3>No EMIs in this tab</h3>
+      <p class="small mut" style="margin-top:4px">Tap the round + button below to add a loan, credit card EMI, or BNPL schedule.</p>
+    </div>`;
+  },
+};
+
+/* ---------------- detail sheet ---------------- */
+const Detail = {
+  id: null,
+  open(id) {
+    const e = Store.s.emis[id]; if (!e) return;
+    this.id = id;
+    const L = LMAP[e.lender] || LMAP.other, C = CMAP[e.cat] || CMAP.other;
+    const nd = EMI.nextDue(e), od = EMI.overdueCount(e), prog = EMI.progress(e);
+    const upcoming = EMI.statusOf(e).filter(r => r.state !== 'paid').slice(0, 3);
+    const hist = (e.paidDates || []).slice(-4).reverse().map((d) =>
+      `<div class="hrow"><div class="dd ok"><small>${parseYmd(d).toLocaleDateString('en-IN', {month: 'short'})}</small>${parseYmd(d).getDate()}</div>
+       <div class="grow"><b>${fmtINR(e.amt)}</b> <span class="mut small">paid</span></div><span class="chip ok">paid</span></div>`).join('');
+    $('#dt-title').textContent = e.name;
+    $('#dt-body').innerHTML = `
+      <div class="row" style="margin:6px 0 4px">${lenderTile(e.lender, 'logo')}
+        <div class="grow" style="min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(L.n)}</b>
+        <span class="tiny mut" style="font-weight:700">${C.n}${e.autopay ? ' · autopay' : ''}</span></div>
+        <span class="chip acc">${e.paid}/${e.n} paid</span></div>
+      <div class="dsum">
+        <div><div class="k">Monthly</div><div class="v">${fmtINR(e.amt)}</div></div>
+        <div><div class="k">Remaining</div><div class="v">${fmtINR(EMI.outstanding(e))}</div></div>
+        <div><div class="k">Progress</div><div class="v">${prog}%</div></div>
+      </div>
+      <div class="prog"><i style="width:${prog}%"></i></div>
+      <div class="tiny mut" style="text-align:center;margin-bottom:6px">Started ${prettyDate(e.firstDue)}${e.notes ? ' · ' + esc(e.notes) : ''}</div>
+      ${od ? `<div class="oknote" style="background:var(--dangerbg);color:var(--danger)">${ic('alert', 'ic sm')} ${od} installment${od > 1 ? 's' : ''} overdue</div>` : ''}
+      ${nd ? `<button class="pill" style="margin-top:14px" onclick="Detail.pay()">${od ? 'Clear Overdue' : 'Mark Installment Paid'} · ${fmtINR(e.amt)} <svg class="ic sm"><use href="#i-arrow"/></svg></button>`
+           : `<div class="oknote" style="margin-top:14px">${ic('check', 'ic sm')} Loan completed — well done!</div>`}
+      ${upcoming.length ? `<label class="fl">Upcoming Schedule</label>${upcoming.map(r => `<div class="hrow"><div class="dd mut2"><small>${parseYmd(r.date).toLocaleDateString('en-IN', {month: 'short'})}</small>${parseYmd(r.date).getDate()}</div><div class="grow">${fmtINR(e.amt)} <span class="mut small">· Installment #${r.i + 1}</span></div><span class="chip">${r.state}</span></div>`).join('')}` : ''}
+      ${hist ? `<label class="fl">Recent Payments</label>${hist}` : ''}
+      <div class="row" style="gap:10px;margin-top:18px">
+        <button class="btn2 grow" onclick="UI.closeOv('ov-detail');Edit2.open('${e.id}')">Edit</button>
+        <button class="btn2 danger grow" onclick="Detail.remove()">Delete</button>
+      </div>`;
+    UI.openOv('ov-detail');
+  },
+  pay() {
+    const e = Store.s.emis[this.id]; if (!e) return;
+    const nd = EMI.nextDue(e); if (!nd) return;
+    e.paid = Math.min(e.n, e.paid + 1);
+    e.paidDates = [...(e.paidDates || []), nd.date].slice(-60);
+    vib([12, 40, 12]);
+    Sync.queueLocal({...e});
+    toast(`Paid ${fmtINR(e.amt)} — ${e.name}`);
+    try { fetch('/api/payments', {method: 'POST', headers: {'content-type': 'application/json', authorization: 'Bearer ' + Store.s.token}, body: JSON.stringify({emiId: e.id, amt: e.amt})}); } catch {}
+    UI.closeOv('ov-detail');
+    Render.all(); Sync.full();
+  },
+  remove() {
+    const e = Store.s.emis[this.id]; if (!e) return;
+    confirmBox(`Delete “${e.name}”?`, 'It will be removed across all your synced devices.', () => {
+      Sync.queueLocal({...e, deleted: true, updatedAt: Date.now()});
+      delete Store.s.emis[e.id];
+      UI.closeOv('ov-detail');
+      toast('EMI deleted'); Render.all(); Sync.full();
+    });
+  },
+};
+
+/* ---------------- add / edit page ---------------- */
+const Edit2 = {
+  cat: 'personal', editId: null, lender: 'bajaj',
+  open(id, prefill) {
+    this.editId = id || null;
+    const e = id ? Store.s.emis[id] : null;
+    $('#addTitle').textContent = id ? 'Edit EMI Schedule' : 'Add New EMI';
+    this.cat = e ? (CMAP[e.cat] ? e.cat : 'other') : 'personal';
+    this.lender = e ? e.lender : 'bajaj';
+    $('#addLender').innerHTML = LENDERS.map(l => `<option value="${l.id}" ${(e ? e.lender : this.lender) === l.id ? 'selected' : ''}>${esc(l.n)}</option>`).join('');
+    $('#addLender').onchange = (ev) => { this.lender = ev.target.value || 'other'; };
+    if ($('#addName')) $('#addName').value = e ? e.name : (prefill?.name || '');
+    $('#addAmt').value = e ? e.amt : (prefill?.amt || '');
+    $('#addN').value = e ? String(e.n) : String(prefill?.n || 12);
+    $('#addDate').value = e ? e.firstDue : today();
+    $('#addRemind').checked = e ? e.remind > 0 : true;
+    $('#addErr').classList.add('hidden');
+    $('#addEditWrap').classList.toggle('hidden', !id);
+    this.renderCats();
+    Route.go('add', true);
+  },
+  renderCats() {
+    $('#addCats').innerHTML = CATS.map(c =>
+      `<div class="cattile ${c.id === this.cat ? 'on' : ''}" onclick="Edit2.cat='${c.id}';Edit2.renderCats()">
+        <span class="cic">${ic(c.ic, 'ic sm')}</span><span>${c.n}</span></div>`).join('');
+  },
+  save() {
+    const amt = Number($('#addAmt').value), n = Math.round(Number($('#addN').value));
+    const first = $('#addDate').value;
+    const customName = ($('#addName') ? $('#addName').value : '').trim();
+    const err = (m) => { const el = $('#addErr'); el.textContent = m; el.classList.remove('hidden'); };
+    if (!this.lender) this.lender = $('#addLender').value || 'other';
+    const L = this.lenderName();
+    const defName = L === 'Other' ? (CATS.find(c => c.id === this.cat) || {}).n + ' EMI' : L + ' ' + (CATS.find(c => c.id === this.cat) || {}).n;
+    if (!(amt > 0)) return err('Enter a valid monthly EMI amount.');
+    if (!(n >= 1 && n <= 480)) return err('Enter a tenure between 1 and 480 months.');
+    if (!first) return err('Pick the first installment date.');
+    const prev = this.editId ? Store.s.emis[this.editId] : null;
+    const remind = $('#addRemind').checked ? 2 : 0;
+    const doc = EMI.normalize({
+      ...(prev || {}), id: this.editId || ('e' + Math.random().toString(36).slice(2, 10)),
+      name: customName || (prev ? prev.name : defName),
+      lender: this.lender, cat: this.cat, amt, n,
+      paid: prev ? prev.paid : 0, firstDue: first,
+      autopay: prev ? prev.autopay : false, remind,
+      notes: prev ? prev.notes : '', createdAt: prev ? prev.createdAt : Date.now(),
+      paidDates: prev ? prev.paidDates : [],
+    });
+    Sync.queueLocal(doc);
+    toast(this.editId ? 'EMI schedule updated' : 'EMI added to cloud ledger');
+    vib(10);
+    Route.go('home');
+    Render.all(); Sync.full();
+  },
+  lenderName() { return (LMAP[this.lender] || LMAP.other).n; },
+  remove() {
+    if (!this.editId) return;
+    Detail.id = this.editId;
+    Detail.remove();
+    Route.go('emis');
+  },
+};
+
+/* ---------------- Interactive EMI Calculator Sheet ---------------- */
+const Calc = {
+  open() {
+    $('#gen-title').textContent = 'EMI & Interest Calculator';
+    $('#gen-body').innerHTML = `
+      <label class="fl" style="margin-top:4px">Loan Principal Amount (₹)</label>
+      <input id="cc-p" type="number" inputmode="decimal" value="100000" oninput="Calc.compute()">
+      <div class="row" style="gap:10px">
+        <div class="grow">
+          <label class="fl">Interest Rate (% p.a.)</label>
+          <input id="cc-r" type="number" inputmode="decimal" step="0.1" value="11.5" oninput="Calc.compute()">
+        </div>
+        <div class="grow">
+          <label class="fl">Tenure (Months)</label>
+          <input id="cc-n" type="number" inputmode="numeric" value="12" oninput="Calc.compute()">
+        </div>
+      </div>
+      <div class="dsum" style="margin-top:16px">
+        <div><div class="k">Monthly EMI</div><div class="v" id="cc-emi">₹0</div></div>
+        <div><div class="k">Total Interest</div><div class="v" id="cc-int">₹0</div></div>
+        <div><div class="k">Total Payable</div><div class="v" id="cc-tot">₹0</div></div>
+      </div>
+      <button class="pill" style="margin-top:10px" onclick="Calc.toSchedule()"><svg class="ic sm"><use href="#i-plus"/></svg> Track This as an EMI</button>
+    `;
+    this.compute();
+    UI.openOv('ov-gen');
+  },
+  compute() {
+    const P = Math.max(0, Number($('#cc-p')?.value || 0));
+    const R = Math.max(0, Number($('#cc-r')?.value || 0)) / 12 / 100;
+    const N = Math.max(1, Math.round(Number($('#cc-n')?.value || 1)));
+    const emi = R === 0 ? (P / N) : (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+    const tot = emi * N;
+    const intr = Math.max(0, tot - P);
+    this.last = {amt: Math.round(emi), n: N};
+    if ($('#cc-emi')) $('#cc-emi').textContent = fmtINR(Math.round(emi));
+    if ($('#cc-int')) $('#cc-int').textContent = fmtINR(Math.round(intr));
+    if ($('#cc-tot')) $('#cc-tot').textContent = fmtINR(Math.round(tot));
+  },
+  toSchedule() {
+    UI.closeOv('ov-gen');
+    Edit2.open(null, {amt: this.last?.amt || 2500, n: this.last?.n || 12});
+  }
+};
+
+/* ---------------- calendar ---------------- */
+const Cal = {
+  off: 0,
+  nav(d) { this.off += d; this.render(); },
+  render() {
+    const g = $('#calgrid'); if (!g) return;
+    const base = new Date(); const m = new Date(base.getFullYear(), base.getMonth() + this.off, 1);
+    $('#caltitle').textContent = m.toLocaleDateString('en-IN', {month: 'long', year: 'numeric'});
+    const ymStr = ymd(m).slice(0, 7);
+    const firstDow = m.getDay();
+    const dim = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+    const dues = EMI.duesInMonth(ymStr);
+    const byDay = {};
+    for (const d of dues) (byDay[d.date] = byDay[d.date] || []).push(d);
+    const t = today();
+    let html = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map(d => `<div class="dow">${d}</div>`).join('');
+    for (let i = 0; i < firstDow; i++) html += '<div></div>';
+    for (let day = 1; day <= dim; day++) {
+      const ds = ymStr + '-' + pad(day);
+      const list = byDay[ds] || [];
+      const over = list.some(x => x.state === 'overdue');
+      const cls = ['cday', list.length ? (over ? 'odata' : 'due') : '', ds === t ? 'today' : ''].join(' ');
+      html += `<div class="${cls}" onclick="Cal.day('${ds}')"><span>${day}</span></div>`;
+    }
+    g.innerHTML = html;
+    this.list(ymStr);
+  },
+  list(ymStr) {
+    const dues = EMI.duesInMonth(ymStr).sort((a, b) => a.date < b.date ? -1 : 1);
+    const el = $('#duelist');
+    el.innerHTML = dues.length ? dues.map(x => `
+      <div class="duerow" onclick="Detail.open('${x.emi.id}')">
+        <div class="d">${parseYmd(x.date).getDate()} ${parseYmd(x.date).toLocaleDateString('en-IN', {month: 'short'})}</div>
+        <div class="n">${esc(x.emi.name)}${x.state === 'overdue' ? ' <span class="tiny" style="color:var(--danger);font-weight:700">overdue</span>' : ''}</div>
+        <div class="a">${fmtINR(x.emi.amt)}</div>
+      </div>`).join('')
+    : `<div class="card" style="text-align:center;color:var(--mut);font-weight:600;font-size:13.5px;padding:24px">No installments due in this month 🎉</div>`;
+  },
+  day(ds) {
+    const list = EMI.duesInMonth(ds.slice(0, 7)).filter(x => x.date === ds);
+    if (list.length) Detail.open(list[0].emi.id);
+  },
+};
+
+/* ---------------- charts ---------------- */
+const Charts = {
+  spark(el, values) {
+    if (!el) return;
+    const W = 320, H = 74, max = Math.max(...values, 1), min = Math.min(...values, 0);
+    const pts = values.map((v, i) => [i * (W / (values.length - 1)), H - 8 - ((v - min) / (max - min || 1)) * (H - 22)]);
+    let d = `M${pts[0][0]},${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+      const mx = (x0 + x1) / 2;
+      d += ` C${mx},${y0} ${mx},${y1} ${x1},${y1}`;
+    }
+    const line = '#2fe3c2';
+    el.innerHTML = `<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${line}" stop-opacity=".42"/><stop offset="1" stop-color="${line}" stop-opacity="0"/></linearGradient></defs>
+      <path d="${d} L${W},${H} L0,${H} Z" fill="url(#sg)"/>
+      <path d="${d}" fill="none" stroke="${line}" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="${pts[pts.length - 1][0]}" cy="${pts[pts.length - 1][1]}" r="4" fill="${line}"/>`;
+  },
+  bars(el, data) {
+    if (!el) return;
+    const max = Math.max(...data.map(d => d.val), 1);
+    el.innerHTML = data.map(d =>
+      `<div class="b ${d.past ? 'past' : ''}"><span class="val">${d.val ? (d.val >= 1000 ? (d.val / 1000).toFixed(d.val >= 10000 ? 0 : 1) + 'k' : d.val) : ''}</span>
+       <i style="height:${Math.max(8, Math.round(d.val / max * 100))}%"></i><span class="l">${d.label}</span></div>`).join('');
+  },
+  donut(svgEl, parts, total) {
+    if (!svgEl) return;
+    const R = 56, C = 2 * Math.PI * R;
+    let off = 0, segs = '', leg = '';
+    for (const p of parts) {
+      const frac = p.val / (total || 1);
+      const len = frac * C;
+      segs += `<circle cx="66" cy="66" r="${R}" fill="none" stroke="${p.color}" stroke-width="14" stroke-dasharray="${Math.max(len - 3, 0)} ${C - Math.max(len - 3, 0)}" stroke-dashoffset="${-off}" stroke-linecap="round"/>`;
+      off += len;
+      leg += `<div class="li"><i style="background:${p.color}"></i>${p.label}<span class="pc">${Math.round(frac * 100)}%</span></div>`;
+    }
+    if (!parts.length) segs = `<circle cx="66" cy="66" r="${R}" fill="none" stroke="var(--field)" stroke-width="14"/>`;
+    svgEl.innerHTML = segs;
+    $('#donutLeg').innerHTML = leg || '<div class="li mut">Add an EMI to see category split</div>';
+    $('#donutTot').textContent = fmtINR(total);
+  },
+  trend(el, data) {
+    if (!el) return;
+    const W = 320, H = 110, max = Math.max(...data.map(d => d.val), 1);
+    const pts = data.map((d, i) => [18 + i * ((W - 36) / (data.length - 1)), H - 22 - (d.val / max) * (H - 48)]);
+    let d2 = `M${pts[0][0]},${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; const mx = (x0 + x1) / 2;
+      d2 += ` C${mx},${y0} ${mx},${y1} ${x1},${y1}`;
+    }
+    el.innerHTML = `<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5f3d" stop-opacity=".3"/><stop offset="1" stop-color="#ff5f3d" stop-opacity="0"/></linearGradient></defs>
+      <path d="${d2} L${pts[pts.length - 1][0]},${H - 14} L${pts[0][0]},${H - 14} Z" fill="url(#tg)"/>
+      <path d="${d2}" fill="none" stroke="#ff5f3d" stroke-width="2.5" stroke-linecap="round"/>
+      ${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#ff5f3d"/>`).join('')}
+      ${data.map((d, i) => `<text x="${pts[i][0]}" y="${H - 2}" font-size="9.5" fill="var(--mut)" text-anchor="middle" font-weight="700">${d.label}</text>`).join('')}
+      <text x="${pts[pts.length - 1][0] - 4}" y="${pts[pts.length - 1][1] - 9}" font-size="10" fill="#ff5f3d" text-anchor="end" font-weight="800">${fmtINR(data[data.length - 1].val)}</text>`;
+  },
+};
+
+/* ---------------- render ---------------- */
+const Render = {
+  all() { this.home(); EMIs.render(); this.insights(); Cal.render(); this.profile(); this.banner(); Remind.banner(); },
+  home() {
+    const s = EMI.summary();
+    const h = new Date().getHours();
+    const uName = Store.s.meta?.displayName || Store.s.user?.name || 'Member';
+    $('#hgreet').textContent = h < 12 ? 'Good Morning,' : h < 17 ? 'Good Afternoon,' : 'Good Evening,';
+    $('#hname').textContent = uName.split(' ')[0];
+    if ($('#hava')) $('#hava').textContent = (uName[0] || 'M').toUpperCase();
+
+    const heroTotal = (s.dueThisMonth + s.overdue) || s.monthlyTotal || 0;
+    $('#heroAmt').innerHTML = fmtINR(heroTotal) + (s.overdue ? ` <small>overdue</small>` : '');
+    if ($('#heroPaidPill')) $('#heroPaidPill').textContent = 'Paid: ' + fmtINR(s.paidThisMonth);
+    if ($('#heroCountPill')) $('#heroCountPill').textContent = s.count + (s.count === 1 ? ' active loan' : ' active loans');
+
+    // Orbit OS Circular Progress Gauge
+    const allEmis = Object.values(Store.s.emis).filter(e => !e.deleted);
+    const totalInst = allEmis.reduce((acc, e) => acc + (e.n || 0), 0);
+    const paidInst = allEmis.reduce((acc, e) => acc + (e.paid || 0), 0);
+    const pct = totalInst > 0 ? Math.round((paidInst / totalInst) * 100) : 0;
+    if ($('#heroRingPct')) $('#heroRingPct').textContent = pct + '%';
+    if ($('#heroRingArc')) {
+      const C = 226.2;
+      const len = Math.max(0, Math.min(C, (pct / 100) * C));
+      $('#heroRingArc').setAttribute('stroke-dasharray', `${len} ${C}`);
+    }
+
+    Charts.spark($('#heroSpark'), EMI.projection(6).map(p => p.amt));
+    $('#tUpcoming').textContent = s.next ? fmtINR(s.next.amt) : '₹0';
+    $('#tUpcomingS').textContent = s.next ? prettyDay(s.next.date) : 'all clear';
+    $('#tPaid').textContent = fmtINR(s.paidThisMonth);
+    $('#tActive').textContent = s.count;
+    $('#tActiveS').textContent = s.count ? 'in progress' : 'none active';
+    $('#tRemain').textContent = fmtINR(s.outstanding);
+    $('#belldot').classList.toggle('hidden', !EMI.upcomingSoon().length);
+
+    // Render Home Schedule List
+    const hl = $('#homeList');
+    if (hl) {
+      const activeList = allEmis.filter(e => EMI.active(e)).sort((a, b) => {
+        const da = (EMI.nextDue(a) || {date: a.firstDue}).date;
+        const db2 = (EMI.nextDue(b) || {date: b.firstDue}).date;
+        return da < db2 ? -1 : 1;
+      }).slice(0, 4);
+      if (activeList.length) {
+        hl.innerHTML = activeList.map(renderEmiRow).join('');
+      } else {
+        hl.innerHTML = `
+          <div class="card" style="text-align:center;padding:28px 20px">
+            <div style="width:56px;height:56px;border-radius:50%;background:var(--acc-soft);color:var(--acc);display:flex;align-items:center;justify-content:center;margin:0 auto 12px">${ic('wallet', 'ic lg')}</div>
+            <h3 style="font-size:17px">Your EMI Orbit is Ready</h3>
+            <p class="small mut" style="margin-top:5px;max-width:290px;margin-left:auto;margin-right:auto">Add your first bank loan, credit card EMI, or BNPL schedule to track due dates and payoff velocity.</p>
+            <div class="row" style="gap:10px;margin-top:16px">
+              <button class="pill grow" style="padding:13px 16px;font-size:13.5px" onclick="Edit2.open()"><svg class="ic sm"><use href="#i-plus"/></svg> Add First EMI</button>
+              <button class="btn2" style="padding:13px 16px" onclick="Calc.open()">⚡ Calculator</button>
+            </div>
+          </div>`;
+      }
+    }
+    this.banner();
+  },
+  banner() {
+    const m = $('#motivate'); if (!m) return;
+    const s = EMI.summary();
+    if (s.overdue) {
+      m.className = 'motivate warn';
+      m.innerHTML = `${ic('alert', 'ic sm')} <span class="grow">${fmtINR(s.overdue)} overdue — tap an EMI above to clear it.</span>`;
+    } else {
+      m.className = 'motivate';
+      m.innerHTML = `${ic('spark2', 'ic sm')} <span class="grow"><b>Turso Cloud Active</b> · All schedules encrypted &amp; synced in real time.</span>`;
+    }
+  },
+  insights() {
+    const t = today();
+    const ym = t.slice(0, 7);
+    const paidThis = EMI.paidInMonth(ym);
+    const prev = new Date(); prev.setMonth(prev.getMonth() - 1);
+    const paidPrev = EMI.paidInMonth(ymd(prev).slice(0, 7));
+    $('#insPaid').textContent = fmtINR(paidThis);
+    const dPct = paidPrev ? Math.round((paidThis - paidPrev) / paidPrev * 100) : (paidThis ? 100 : 0);
+    const dEl = $('#insDelta');
+    dEl.className = 'delta ' + (dPct >= 0 ? 'up' : 'down');
+    dEl.textContent = (dPct >= 0 ? '↑ ' : '↓ ') + Math.abs(dPct) + '%';
+    const months = [];
+    const now = new Date();
+    for (let i = -3; i <= 2; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+      const ymS = ymd(d).slice(0, 7);
+      const label = d.toLocaleDateString('en-IN', {month: 'short'});
+      if (i < 0) months.push({label, val: EMI.paidInMonth(ymS), past: true});
+      else if (i === 0) months.push({label, val: EMI.paidInMonth(ymS) || EMI.monthOutflow(ymS), past: false});
+      else months.push({label, val: EMI.monthOutflow(ymS), past: true});
+    }
+    Charts.bars($('#insBars'), months);
+    const colors = {personal: '#ff5f3d', consumer: '#0d9f88', bnpl: '#ff8a4c', other: '#7c5cff'};
+    const byCat = {};
+    let tot = 0;
+    for (const e of Object.values(Store.s.emis)) {
+      if (e.deleted || !EMI.active(e)) continue;
+      byCat[e.cat] = (byCat[e.cat] || 0) + EMI.outstanding(e);
+      tot += EMI.outstanding(e);
+    }
+    Charts.donut($('#donutSvg'), Object.entries(byCat).map(([id, val]) => ({label: (CMAP[id] || CMAP.other).n, val, color: colors[id] || '#94a3b8'})).sort((a, b) => b.val - a.val), tot);
+    const tr = [];
+    for (let i = -5; i <= 0; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+      tr.push({label: d.toLocaleDateString('en-IN', {month: 'short'}), val: EMI.paidInMonth(ymd(d).slice(0, 7))});
+    }
+    Charts.trend($('#trendSvg'), tr);
+    const s = EMI.summary();
+    const note = $('#insNote');
+    if (s.overdue) {
+      note.style.background = 'var(--warnbg)'; note.style.color = 'var(--warn)';
+      note.innerHTML = `${ic('alert', 'ic sm')} ${fmtINR(s.overdue)} is overdue — clear it to keep your streak.`;
+    } else {
+      note.style.background = ''; note.style.color = '';
+      note.innerHTML = `${ic('check', 'ic sm')} You're on track with your monthly EMI commitments.`;
+    }
+  },
+  profile() {
+    const u = Store.s.user || {name: 'Member', email: '—'};
+    const uName = Store.s.meta?.displayName || u.name || 'Member';
+    $('#pava').textContent = (uName[0] || 'M').toUpperCase();
+    $('#pname').textContent = uName;
+    $('#pemail').textContent = u.email;
+    $('#swnotify').checked = !!Store.s.meta.notify;
+  },
+};
+
+/* ---------------- profile extras ---------------- */
+const Profile = {
+  editProfile() {
+    const cur = Store.s.meta?.displayName || Store.s.user?.name || '';
+    $('#gen-title').textContent = 'Edit Profile';
+    $('#gen-body').innerHTML = `
+      <label class="fl" style="margin-top:4px">Display Name</label>
+      <input id="ep-name" value="${esc(cur)}" placeholder="Your Name">
+      <button class="pill" style="margin-top:16px" onclick="Profile.saveProfile()">Save Changes</button>`;
+    UI.openOv('ov-gen');
+  },
+  saveProfile() {
+    const n = ($('#ep-name')?.value || '').trim();
+    if (n.length < 2) return toast('Enter a valid name', true);
+    if (Store.s.user) Store.s.user.name = n;
+    Sync.saveMeta({displayName: n}).then(() => {
+      UI.closeOv('ov-gen');
+      Render.all();
+      toast('Profile updated');
+    });
+  },
+  payHistory() {
+    const rows = [];
+    for (const e of Object.values(Store.s.emis)) {
+      if (e.deleted) continue;
+      for (const d of (e.paidDates || [])) rows.push({d, e});
+    }
+    rows.sort((a, b) => a.d < b.d ? 1 : -1);
+    $('#gen-title').textContent = 'Payment History';
+    $('#gen-body').innerHTML = rows.length ? rows.slice(0, 30).map(r => `
+      <div class="hrow">${lenderTile(r.e.lender, 'logo')}<div class="grow"><b>${esc(r.e.name)}</b>
+      <div class="tiny mut" style="font-weight:600">${prettyDate(r.d)}</div></div>
+      <b class="num">${fmtINR(r.e.amt)}</b></div>`).join('')
+    : '<p class="mut small" style="padding:10px 0">No payments recorded yet. Mark an EMI installment as paid to see it here.</p>';
+    UI.openOv('ov-gen');
+  },
+  providers() {
+    const used = new Set(Object.values(Store.s.emis).filter(e => !e.deleted).map(e => e.lender));
+    $('#gen-title').textContent = 'Supported Banks & Lenders';
+    $('#gen-body').innerHTML = LENDERS.filter(l => l.id !== 'other').map(l => `
+      <div class="hrow">${lenderTile(l.id, 'logo')}<div class="grow"><b>${esc(l.n)}</b></div>
+      ${used.has(l.id) ? '<span class="chip acc">active</span>' : '<span class="chip">supported</span>'}</div>`).join('');
+    UI.openOv('ov-gen');
+  },
+  appearance() {
+    const cur = Store.s.meta.theme || 'system';
+    const opts = [
+      {v:'light', ic:'i-sun',  t:'Orbit Frosted Light', d:'Warm alabaster & soft frosted glass'},
+      {v:'dark',  ic:'i-moon', t:'AS&VTR Obsidian Dark', d:'Deep obsidian carbon & neon accents'},
+      {v:'system',ic:'i-gear', t:'System Automatic',    d:'Matches your device appearance'}];
+    $('#gen-title').textContent = 'Appearance';
+    $('#gen-body').innerHTML = opts.map(o => `
+      <button class="mrow" data-v="${o.v}" style="border:0;width:100%;text-align:left;background:none;padding:12px 2px">
+        <span class="mic"><svg class="ic sm"><use href="#${o.ic}"/></svg></span>
+        <span class="grow"><span style="font-weight:700;font-size:14.5px">${o.t}</span><div class="tiny mut" style="font-weight:600">${o.d}</div></span>
+        ${cur === o.v ? '<svg class="ic sm" style="color:var(--acc)"><use href="#i-check"/></svg>' : ''}</button>`).join('');
+    document.querySelectorAll('#gen-body [data-v]').forEach(b => {
+      b.onclick = () => { Sync.saveMeta({theme: b.dataset.v}).then(() => { applyTheme(); Profile.appearance(); Profile.paintTheme(); }); };
+    });
+    UI.openOv('ov-gen');
+  },
+  paintTheme() {
+    const c = $('#themechoice');
+    if (c) c.textContent = {light:'Light', dark:'Dark'}[Store.s.meta.theme || 'system'] || 'Auto';
+    if (c) c.className = 'chip' + ((Store.s.meta.theme || 'system') === 'dark' ? ' acc' : '');
+  },
+  settings() {
+    $('#gen-title').textContent = 'Account Settings';
+    $('#gen-body').innerHTML = `
+      <label class="fl">Theme Mode</label>
+      <div class="seg2" id="segtheme" style="margin:0">
+        <button data-v="system">Auto</button><button data-v="light">Light</button><button data-v="dark">Dark</button>
+      </div>
+      <div class="swrow" style="margin-top:16px"><div class="t">Smooth Animations</div>
+        <label class="sw"><input type="checkbox" id="swanim" checked><i></i></label></div>
+      <button class="btn2 danger wfull" style="margin-top:20px" onclick="Auth.deleteAccount()">Delete Account Permanently</button>`;
+    document.querySelectorAll('#segtheme button').forEach(b => {
+      b.classList.toggle('on', b.dataset.v === (Store.s.meta.theme || 'system'));
+      b.onclick = () => { Sync.saveMeta({theme: b.dataset.v}).then(() => { applyTheme(); Profile.settings(); }); };
+    });
+    $('#swanim').checked = Store.s.meta.anim !== false;
+    $('#swanim').onchange = (e) => Sync.saveMeta({anim: e.target.checked}).then(applyTheme);
+    UI.openOv('ov-gen');
+  },
+  about() {
+    $('#gen-title').textContent = 'About EMI Flow';
+    $('#gen-body').innerHTML = `
+      <div style="text-align:center;padding:8px 0 4px">
+        <img src="/icons/icon-192.png" style="width:64px;height:64px;border-radius:22px" alt="EMI Flow">
+        <div style="font-weight:800;font-size:18px;margin-top:8px">EMI Flow</div>
+        <div class="tiny mut">AS&amp;VTR STUDIO × ORBIT OS</div>
+      </div>
+      <div class="dsum"><div><div class="k">Version</div><div class="v">v${APP_VERSION}</div></div>
+        <div><div class="k">Database</div><div class="v">Turso</div></div>
+        <div><div class="k">EMIs</div><div class="v">${Object.values(Store.s.emis).filter(e => !e.deleted).length}</div></div></div>
+      <p class="tiny mut" style="line-height:1.6">Your data lives strictly in your private Turso cloud ledger — PBKDF2-SHA256 encrypted passwords, revocable sessions, never sold or shared.</p>
+      <div class="mrow" style="width:100%;text-align:left;margin-top:10px" onclick="Profile.pwaInstall()"><span class="mic"><svg class="ic sm"><use href="#i-dl"/></svg></span><span class="mt grow">Install Web / Android App</span><svg class="ic sm chev"><use href="#i-chev-r"/></svg></div>
+      <div class="mrow" style="width:100%;text-align:left" onclick="Profile.legalSheet('privacy')"><span class="mic"><svg class="ic sm"><use href="#i-shield"/></svg></span><span class="mt grow">Privacy Policy</span><svg class="ic sm chev"><use href="#i-chev-r"/></svg></div>
+      <div class="mrow" style="width:100%;text-align:left" onclick="Profile.legalSheet('terms')"><span class="mic"><svg class="ic sm"><use href="#i-info"/></svg></span><span class="mt grow">Terms of Use</span><svg class="ic sm chev"><use href="#i-chev-r"/></svg></div>`;
+    UI.openOv('ov-gen');
+  },
+  pwaInstall() {
+    $('#gen-title').textContent = 'Install EMI Flow App';
+    $('#gen-body').innerHTML = `
+      <div style="text-align:center;padding:10px 0 14px">
+        <div class="mono-tag" style="margin-bottom:8px">WEB · PWA · OFFLINE-FIRST</div>
+        <h3 style="font-size:19px">Install on Android &amp; iOS</h3>
+        <p class="small mut" style="margin-top:6px;line-height:1.6">EMI Flow runs natively as an offline-first Progressive Web App with instant Turso cloud sync.</p>
+      </div>
+      <div class="dsum">
+        <div><div class="k">Release</div><div class="v">v${APP_VERSION}</div></div>
+        <div><div class="k">Engine</div><div class="v">Turso</div></div>
+        <div><div class="k">Trackers</div><div class="v">Zero</div></div>
+      </div>
+      <div class="card" style="margin-top:10px;padding:14px 16px">
+        <b style="font-size:13.5px">Android (Chrome):</b>
+        <p class="small mut" style="margin-top:3px">Tap the browser menu <b>(⋮)</b> → <b>Add to Home screen / Install app</b>.</p>
+        <b style="font-size:13.5px;display:block;margin-top:10px">iOS (Safari):</b>
+        <p class="small mut" style="margin-top:3px">Tap <b>Share (↑)</b> → <b>Add to Home Screen</b>.</p>
+      </div>
+      <button class="pill" style="margin-top:12px" onclick="UI.closeOv('ov-gen')">Done</button>`;
+    UI.openOv('ov-gen');
+  },
+  legalSheet(kind) {
+    const titles = {privacy: 'Privacy & DPDP Policy', terms: 'Terms & RBI Non-Lender Notice'};
+    const bodies = {
+      privacy: `<p class="small mut" style="line-height:1.65"><b>1. DPDP Act 2023 &amp; Zero Invasive Access:</b> EMI Flow is operated by AS&amp;VTR Studio (India) as Data Fiduciary. We never access SMS, call logs, contacts, or location, and never sell or share your financial records.<br><br><b>2. PBKDF2-SHA256 &amp; Turso Mumbai Cloud:</b> Passwords are hashed with 100,000-iteration PBKDF2-SHA256. Schedules are stored in Turso (<code>aws-ap-south-1</code> Mumbai).<br><br><b>3. Data Principal Rights:</b> Export your full JSON ledger or permanently delete your account anytime from Profile.<br><br><b>4. Grievance Officer:</b> Sample User (<a href="mailto:contact@example.invalid">contact@example.invalid</a>) · 24h acknowledgment, 15-day resolution.</p><div class="row" style="gap:8px;margin-top:12px"><a class="btn2 grow" href="/privacy" target="_blank">Open Full Policy ↗</a><button class="pill grow" onclick="UI.closeOv('ov-gen')">Close</button></div>`,
+      terms: `<p class="small mut" style="line-height:1.65"><b>1. RBI Non-Lender Statutory Declaration:</b> EMI Flow is a self-entered loan schedule tracker &amp; calculator ONLY—NOT a Bank, NBFC, LSP, or Digital Lending App (DLA). We do not disburse loans or process repayments.<br><br><b>2. Nominative Fair-Use Trademarks:</b> All 18+ bank/NBFC logos are trademarks of their respective owners, used strictly as user-selected visual tags without affiliation or endorsement.<br><br><b>3. Jurisdiction:</b> Governed by the laws of India (Courts of Jaipur, Rajasthan).</p><div class="row" style="gap:8px;margin-top:12px"><a class="btn2 grow" href="/terms" target="_blank">Open Full Terms ↗</a><button class="pill grow" onclick="UI.closeOv('ov-gen')">Close</button></div>`,
+    };
+    $('#gen-title').textContent = titles[kind] || 'Legal & Compliance';
+    $('#gen-body').innerHTML = (bodies[kind] || '');
+    UI.openOv('ov-gen');
+  }
+};
+
+/* ---------------- theme ---------------- */
+function applyTheme() {
+  const pref = Store.s.meta.theme || 'system';
+  const dark = pref === 'dark' || (pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.body.classList.toggle('noanim', Store.s.meta.anim === false);
+  document.querySelector('meta[name=theme-color]').content = dark ? '#090c12' : '#f5f3ee';
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+
+function toggleQuickTheme() {
+  const cur = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  Store.s.meta = {...Store.s.meta, theme: cur};
+  Store.save();
+  applyTheme();
+  Profile.paintTheme();
+  toast(cur === 'dark' ? 'AS&VTR Obsidian Dark Mode' : 'Orbit Frosted Light Mode');
+  Sync.saveMeta({theme: cur});
+}
+
+/* ---------------- boot ---------------- */
+document.getElementById('buildid').textContent = 'EMI Flow v' + APP_VERSION + ' · AS&VTR × Orbit OS · Turso Cloud';
+applyTheme();
+
+function firstRoute() {
+  if (Store.s.token) {
+    Route.cur = 'home';
+    Route.to('app');
+    Render.all();
+    Sync.statusUI('', 'syncing…');
+    Profile.paintTheme();
+    Remind.check();
+    Sync.full();
+    return;
+  }
+  if (!Store.s.onboarded) { Route.to('onboard'); return; }
+  Route.to('login');
+}
+setTimeout(() => { $('#scr-splash').classList.add('hidden'); $('#scr-splash').style.display = 'none'; firstRoute(); }, 950);
+
+/* reminders toggle */
+$('#swnotify').onchange = async (e) => {
+  if (e.target.checked) {
+    if (typeof Notification === 'undefined') { toast('Notifications not supported here', true); e.target.checked = false; return; }
+    const p = await Notification.requestPermission();
+    if (p !== 'granted') { toast('Permission denied', true); e.target.checked = false; return; }
+    toast('Reminders enabled');
+    Sync.saveMeta({notify: true}).then(() => Remind.check());
+  } else Sync.saveMeta({notify: false});
+};
+
+/* background sync */
+setInterval(() => { if (Store.s.token) Sync.full(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Store.s.token) Sync.full(); });
+window.addEventListener('online', () => { toast('Back online'); if (Store.s.token) Sync.full(); });
+window.addEventListener('offline', () => { Sync.statusUI(' off', 'offline — queued'); });
+
+/* SW: network-first + auto reload */
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  if ('caches' in window) {
+    caches.keys().then(ks => ks.filter(k => k !== 'emiflow-shell-v4.1.1').forEach(k => caches.delete(k))).catch(() => {});
+  }
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('/sw.js?v=4.1.1', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !refreshing) { refreshing = true; location.reload(); } });
+}
+try { fetch('/api/analytics', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({e: 'open', s: APP_VERSION})}); } catch {}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+html[data-jaipur=morning]{--sun50:#ffac70;--top50:#e08079;--horizon50:#ffe493}
+html[data-jaipur=day]{--sun50:#86b4ff;--top50:#78b9e0;--horizon50:#ffe7b7}
+html[data-jaipur=sunset]{--sun50:#ff7041;--top50:#913e69;--horizon50:#ff9853}
+html[data-jaipur=night]{--sun50:#7365e9;--top50:#27234f;--horizon50:#b46682}
+html:not(.solid) body:not(.docs49):before{background:radial-gradient(ellipse 64% 60% at 73% 4%,color-mix(in srgb,var(--sun50) 15%,transparent),transparent),var(--sky49)}
+html[data-jaipur] .mahal{--sky:var(--top50);--haze:var(--horizon50)}
+.stars50,.moon50,html[data-jaipur=night] .suna{display:none}
+html[data-jaipur=night] :is(.stars50,.moon50){display:inline}
+html[data-jaipur=night] .postcard{--sky:#27234f;background:linear-gradient(#562954,#27234f 45%)}
+html[data-jaipur=day] .postcard,html[data-jaipur=morning] .postcard,html[data-jaipur=sunset] .postcard{background:linear-gradient(165deg,#301a36 3%,#7d3e58 38%,var(--top50) 68%)}
+@media(max-width:740px){html[data-jaipur] .postcard{background:linear-gradient(90deg,#612f4c,var(--top50) 70%)}}
+@keyframes sparkle50{to{opacity:.3}}
+html:not(.still) .stars50 circle:nth-child(odd){animation:sparkle50 2.7s ease-in-out infinite alternate}
+html:not(.still) .stars50 circle:nth-child(even){animation:sparkle50 3.8s ease-in-out -2s infinite alternate}
+@keyframes stretch50{0%,100%{scale:1}42%{scale:var(--pull,1.3) .9}}
+html:not(.still) #top nav.lens.stretch50:before{animation:stretch50 .38s ease-out}
+@keyframes appear50{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+@keyframes letters50{from{opacity:.14;filter:blur(4px)}to{opacity:1;filter:blur(0)}}
+@keyframes sheen50{from{background-position:120% 50%}to{background-position:-30% 50%}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still) .stage tspan{animation:letters50 .48s ease backwards}
+ .stage tspan:nth-child(2){animation-delay:.055s!important}.stage tspan:nth-child(3){animation-delay:.11s!important}.stage tspan:nth-child(4){animation-delay:.165s!important}.stage tspan:nth-child(5){animation-delay:.22s!important}.stage tspan:nth-child(6){animation-delay:.275s!important}
+ html:not(.still) .rise50:not(h1){animation:appear50 .54s cubic-bezier(.2,.7,.25,1) backwards}
+ html:not(.still) .rise50.svc1,html:not(.still) .rise50.svc4{animation-delay:.08s}
+ html:not(.still) .rise50.svc2{animation-delay:.16s}
+ html:not(.still) h2.rise50 .inkword em{background:linear-gradient(110deg,var(--accent) 38%,var(--shine) 48%,var(--accent) 58%) 0 0/300% 100% text;color:transparent;animation:sheen50 2.2s .2s backwards}
+ html:not(.still) :is(#top,.copy,.intro,.end) .btn{transition:translate .22s ease,transform .25s ease,box-shadow .3s ease}
+ html:not(.still) .mini50{transition:transform .55s cubic-bezier(.18,.88,.34,1.28)}
+ html:not(.still) .svc:is(:hover,:focus-visible) .mini50{transform:translateY(-4px) rotate(-6deg) scale(1.08)}
+}
+.illus .mini50{width:100%;max-width:244px;height:156px;object-fit:contain;filter:drop-shadow(0 10px 8px #42222533)}
+html .svc .illus{background:radial-gradient(ellipse at 45% 24%,#ffffff82,transparent 67%),var(--paint)}
+#footer .sign50{grid-column:1/-1;display:block;width:100%;--low50:color-mix(in srgb,var(--fg) 25%,var(--bg));touch-action:pan-y}
+.sign50 text{font:900 330px Arial,sans-serif;letter-spacing:-19px;user-select:none}
+#toast50{position:fixed;z-index:55;left:50%;top:max(16px,env(safe-area-inset-top));translate:-50% -140%;border-radius:38px;max-width:92vw;width:max-content;padding:14px 22px;color:#fff;background:#16161b;border:1px solid #ffffff42;box-shadow:0 12px 34px #0004;opacity:0;pointer-events:none;font-size:15px;font-weight:600}
+#toast50.show{translate:-50% 0;opacity:1}
+#toast50.show:before{content:"✓";color:#78edbc;margin-right:10px}
+html:not(.still) #toast50{transition:translate .36s cubic-bezier(.18,.86,.3,1.1),opacity .25s}
+.stats50{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
+.stats50 div{padding:20px 24px;border:1px solid var(--line);background:linear-gradient(130deg,var(--pool),transparent),var(--frost);border-radius:24px;color:var(--soft);box-shadow:var(--shine49);font-size:15px}
+.stats50 strong{display:block;font-size:36px;line-height:1.25;letter-spacing:-.06em;color:var(--fg)}
+.stats50 div:nth-child(2) strong{color:var(--accent)}
+.project summary{position:relative;padding-right:36px;list-style:none}
+.project summary::-webkit-details-marker{display:none}
+.project summary:after{position:absolute;right:0;top:0}
+.project[open] summary:after{content:'−'}
+.project summary b{font-size:21px;letter-spacing:-.035em}
+.strip50{display:flex;flex-basis:100%;gap:5px;margin:2px 0 4px}
+.strip50 i{height:5px;border-radius:10px;background:var(--line);flex:1}
+.strip50 i.lit{background:var(--accent)}
+.history50{padding:0;margin-top:20px}
+.history50 ol{margin:0 0 22px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.history50 li{color:var(--soft);font-size:14px}
+.history50 li[aria-current]{color:var(--accent);font-weight:bold}
+.history50 li[aria-current]:before{content:"● ";font-size:10px}
+.history50 div,.project .update{background:var(--pool);padding:18px;border-radius:18px;border:1px solid var(--line)}
+.history50 div p,.project .update p{margin:5px 0 0;color:var(--soft);font-size:15px}
+@media(max-width:740px){
+ .history50 ol{grid-template-columns:repeat(2,minmax(0,1fr));list-style:decimal inside}
+ .stats50{gap:6px}.stats50 div{padding:14px 8px;text-align:center;border-radius:18px;font-size:12px}.stats50 strong{font-size:28px}
+ .illus .mini50{height:132px}
+}
+@media(forced-colors:active){.sign50 text{fill:CanvasText}html:not(.still) h2.rise50 .inkword em{color:CanvasText}}
+.project section.history50{border:0;padding:0;margin:12px 0 0}
+html[data-jaipur] .postcard .mahal{mask-image:linear-gradient(transparent,black 18%)}
+@media(min-width:741px){
+ html[data-jaipur] .postcard{background:linear-gradient(#351933 0%,#6e3955 32%,var(--top50) 58%)}
+}
+@media(max-width:740px){html[data-jaipur] .postcard .mahal{mask-image:linear-gradient(90deg,transparent,black 22%)}}
+html:not(.still) .end h2.rise50 .inkword em{background:none;color:#421c13}

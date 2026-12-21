@@ -1,0 +1,155 @@
+/* AS&VTR Studio · Priv Spaca */
+html:root,html:root[data-studio=day]{
+ --bg54:#f6f4f5;--fg54:#211e28;--mut54:#57505f;--line54:#37244624;--soft54:#f1edf3;--accent54:#a73713;
+ --glass55:#ffffffad;--solid55:#fff;--dense55:#fffffff2;--rim55:#ffffffd9;--lit55:#ffffffbf;--shade55:0 10px 32px #4a304211;
+ --sky55:radial-gradient(ellipse 64% 76% at 10% 4%,#ffd1b0ac,transparent),radial-gradient(ellipse 70% 82% at 94% 13%,#c9c1ffab,transparent),radial-gradient(ellipse 66% 60% at 44% 90%,#ffd4bd8c,transparent);
+ --paint55:#ff753d;--blur55:blur(22px) saturate(150%);--shine55:inset 0 1px 0 var(--rim55),inset 0 -1px 1px #0001,var(--shade55);
+ --sun55:linear-gradient(155deg,#ffb485,#ff783e 55%,#ff632c);
+ --cta55:inset 0 2px 2px #fff6,0 6px 20px #dc4b1726;
+ --font55:Inter,Arial,Helvetica,sans-serif;
+ color-scheme:light;
+}
+html:root[data-studio=night],html:root[data-theme=dark]{
+ --bg54:#0c0d14;--fg54:#fbf8f6;--mut54:#c8c6ce;--line54:#ffffff24;--soft54:#2a2a36;--accent54:#ff956a;
+ --glass55:#1f1f2bad;--solid55:#1b1c25;--dense55:#1b1c27f2;--rim55:#ffffff30;--lit55:#ffffff26;--shade55:0 12px 36px #03031036;
+ --sky55:radial-gradient(ellipse 57% 68% at 5% 0%,#693e364f,transparent),radial-gradient(ellipse 68% 85% at 94% 18%,#6256ad50,transparent),radial-gradient(ellipse 58% 60% at 46% 87%,#b3482129,transparent);
+ color-scheme:dark;
+}
+html:root[data-studio]{
+ --ink52:var(--fg54);--dim52:var(--mut54);--pure52:var(--solid55);--panel52:var(--dense55);--blue52:var(--accent54);--edge52:var(--line54);--soft52:var(--soft54);
+ --pane55:radial-gradient(ellipse 220px 68px at var(--glint55,15%) -24px,var(--lit55),transparent),var(--glass55);
+}
+html body,#appShell,#splash,#authShell #psAuthRoot .psa{background:var(--sky55),var(--bg54)!important;color:var(--fg54)!important;font-family:var(--font55)!important;-webkit-font-smoothing:antialiased}
+#appShell #feedView,#appShell :is(#profileView,#chatView,#searchView),#appShell #chatView :is(.messages-scroll,.messages-list,.chat-pane,.room-item:not(.active),.member-item:not(.active)){background:transparent!important}
+#authShell #psAuthRoot .psa .psa-auth-card,#appShell #nav54,#appShell #feedView.active #friends52:not(:empty),#appShell #profileView .profile-wrap,#appShell #chatView :is(.rooms-pane,.chat-header),#appShell #searchView .search-wrap,.docs55 :is(.topbar,.card),dialog.panel53:not(.viewer53),#authTheme55{
+ background:var(--pane55)!important;box-shadow:var(--shine55)!important;border:1px solid var(--line54)!important;
+ backdrop-filter:var(--blur55)!important;-webkit-backdrop-filter:var(--blur55)!important
+}
+#appShell #head54 .word54,#appShell #nav54 .word54,#authShell #psAuthRoot .psa strong.logo52{
+ display:inline-flex!important;align-items:baseline;gap:0;font:900 25px/1.2 var(--font55)!important;letter-spacing:-.075em!important;
+ text-transform:uppercase!important;transform:none!important;color:var(--fg54)!important;white-space:nowrap
+}
+:is(#head54,#nav54) .word54 span,#authShell #psAuthRoot strong.logo52 span{font:italic 1.16em/1 Georgia,serif;text-transform:lowercase;color:var(--accent54)!important;letter-spacing:-.06em;margin-left:.06em}
+#appShell .word54:before,#authShell #psAuthRoot .logo52:before{content:'';background:url(/sun55.svg) center/contain no-repeat;width:1.06em;height:1.06em;align-self:center;margin-right:.27em;flex:none}
+#authShell #psAuthRoot .psa strong.logo52{font-size:clamp(36px,8vw,58px)!important}
+#authShell #psAuthRoot .psa .psa-split-col{box-sizing:border-box;width:min(100%,490px);padding:60px 16px 26px;gap:22px}
+#authShell #psAuthRoot .psa .psa-auth-card{padding:clamp(16px,4vw,30px)!important;border-radius:32px!important;box-sizing:border-box}
+#authShell #psAuthRoot .psa .psa-word-stage{gap:14px!important}
+#authShell #psAuthRoot .psa .pip52{background:url(/knot55.webp) center/contain no-repeat!important;animation:none!important;width:clamp(95px,16vh,165px)!important;aspect-ratio:1;filter:drop-shadow(0 12px 15px #992e1129);rotate:var(--tilt55,0deg);transition:rotate .5s ease}
+#authTheme55{position:fixed;z-index:2147483000;right:16px;top:calc(12px + env(safe-area-inset-top));display:grid;place-items:center;width:44px;height:44px;cursor:pointer;border-radius:50%;color:var(--fg54)}
+#authShell #psAuthRoot .psa .psa-auth-tabs{border:0!important;background:var(--soft54)!important;padding:4px;border-radius:28px!important}
+#authShell #psAuthRoot .psa .psa-auth-tabs button{border-radius:24px!important;color:var(--mut54)!important}
+#authShell #psAuthRoot .psa .psa-auth-tabs button[aria-selected=true]{background:var(--solid55)!important;color:var(--fg54)!important;box-shadow:0 2px 9px #150f2718!important}
+#authShell #psAuthRoot .psa .psa-row{background:var(--glass55)!important;border-radius:18px!important}
+#authShell #psAuthRoot .psa :is(.psa-link,.psa-legal button,.psa-reset-back,.psa-link-inline){color:var(--accent54)!important}
+#authShell #psAuthRoot .psa :is(.psa-minimal-foot,.psa-minimal-foot a,.psa-cap,.psa-legal){color:var(--mut54)!important}
+#authShell #psAuthRoot .psa .psa-cta,#appShell #feedView #postSubmitBtn,#appShell #profileView #editProfileBtn,#appShell #profileForm>button[type=submit],#appShell #searchView .sr-pill.follow,#appShell #chatView :is(#composerAddBtn,#sendBtn),dialog.panel53 .primary53,.docs55 .navpills a.cta{
+ background:var(--sun55)!important;color:#21150f!important;box-shadow:var(--cta55)!important;border:0!important;border-radius:30px!important;font-weight:750!important
+}
+@media(min-width:900px){
+ #authShell #psAuthRoot .psa .psa-split-col{display:grid!important;grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:1fr auto;align-content:center;width:min(100%,1080px);gap:22px 6%;padding:52px 36px 26px}
+ #authShell #psAuthRoot .psa .psa-minimal-foot{grid-column:1/-1;margin:0!important;justify-self:center}
+ #authShell #psAuthRoot .psa .pip52{display:block!important;width:clamp(270px,28vw,360px)!important}
+ #authShell #psAuthRoot .psa .psa-word-stage{gap:30px!important}
+}
+/* Social surfaces */
+#appShell #nav54{border-radius:32px;isolation:isolate;gap:0}
+#appShell #nav54 .glide55{position:absolute;top:0;left:0;pointer-events:none;background:color-mix(in srgb,var(--paint55) 20%,var(--glass55));border-radius:28px;box-shadow:inset 0 1px var(--rim55),0 3px 10px #48200d0c;transition:transform .38s cubic-bezier(.23,1,.32,1),width .25s}
+#appShell #nav54 button.active{color:var(--accent54)!important}
+#appShell #nav54 button{border-radius:25px!important}
+#appShell #nav54 button:hover:not(.active):not(#brand54){background:var(--glass55)!important}
+#appShell #head54{background:transparent!important}
+#appShell #head54 #floatingAddBtn{width:38px!important;height:38px!important;border-radius:50%!important;background:var(--sun55)!important;color:#17100e!important;box-shadow:var(--cta55)!important;align-self:center}
+#appShell #feedView #storiesRail{border-bottom:0!important}
+#appShell #storiesRail .story-ring:not(.viewed){background:conic-gradient(from 155deg,#f75c21,#ff9656,#ffbf79,#ff6123,#c2415e,#f75c21)!important}
+#appShell #storiesRail .story-cell.me .story-ring{background:none!important}
+#appShell #storiesRail .story-ring .add-badge,#appShell #notesRail .note-add-badge{background:var(--sun55)!important;color:#18120f!important}
+#appShell #feedView{--gutter54:15px;--mediaRadius54:0px}
+#appShell #feedView .feed-wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+#appShell #feedView #feedList{display:flex;flex-direction:column;gap:16px!important}
+#appShell #feedView #feedList .post-card,#appShell #feedView #inlineComposerCard,#appShell #feedView .feed-empty-glass{
+ background:var(--glass55)!important;box-shadow:var(--shine55)!important;border:1px solid var(--line54)!important;border-radius:26px!important
+}
+#appShell #feedView #feedList .post-card{overflow:clip}
+#appShell #feedView #inlineComposerCard{margin-bottom:14px!important}
+#appShell #feedView #feedList .post-header-row{padding:12px 15px 10px!important}
+#appShell #feedView #feedList .post-actions{padding-inline:6px!important}
+#appShell #feedView .post-actions .act-btn.liked{color:var(--accent54)!important}
+#appShell #feedView #feedList .post-img-wrap img.post-img{background:var(--soft54)!important}
+#appShell #feedView #friends52{box-sizing:border-box}
+#appShell #feedView.active #friends52:not(:empty){padding:14px!important;border-radius:28px!important;overflow:auto}
+#appShell #feedView #friends52 h2,#appShell #searchView .search-online-head .t,.docs55 .badge{
+ font:600 11px/1.5 'IBM Plex Mono',monospace!important;letter-spacing:.13em!important;text-transform:uppercase;color:var(--accent54)!important
+}
+#appShell #profileView .profile-wrap,#appShell #searchView .search-wrap{box-sizing:border-box;min-height:100%;padding-bottom:calc(114px + env(safe-area-inset-bottom))!important}
+#appShell #profileView :is(.profile-titlebar,.ig-tabs,.profile-edit-header){background:transparent!important}
+#appShell #profileView .ig-tabs button.active{color:var(--accent54)!important;box-shadow:inset 0 -2px var(--accent54)!important}
+#appShell #profileView :is(.ig-action-btn,.profile-banner-pill){border-radius:28px!important}
+#appShell #chatView .rooms-pane{padding-bottom:calc(106px + env(safe-area-inset-bottom))!important}
+#appShell #chatView .member-item .row-unread,#notifSheet #notifList .entry53.unread:before{background:#b13a11!important;color:white!important}
+#appShell #messagesList .message.mine .bubble{background:linear-gradient(115deg,#b8421d,#993015)!important;color:#fff!important}
+#appShell #chatView :is(#composerAddBtn,#sendBtn) svg{color:#21150f!important}
+#appShell #chatView .ig-t1,#appShell #searchView .sg-title{font-size:30px!important;letter-spacing:-.055em!important}
+#appShell #chatView .chat-header{background:var(--dense55)!important}
+#appShell #chatView #composer{background:var(--dense55)!important;box-shadow:var(--shine55)!important;border:1px solid var(--line54)!important}
+#appShell #chatView .inbox-seg-btn.active{color:var(--accent54)!important;box-shadow:inset 0 -2px var(--accent54)!important}
+#appShell #profileView .ig-posts-grid{gap:3px!important}
+#notifSheet .sheet-card,#settingsSheet .sheet-card,#noteModal .sheet-card,dialog.panel53:not(.viewer53){background:var(--dense55)!important;color:var(--fg54)!important;border:1px solid var(--line54)!important}
+dialog.createMenu54 .choice54 svg:first-child{color:var(--accent54)}
+@media(max-width:1099px){
+ #appShell #nav54{max-width:480px;inset:auto 12px calc(10px + env(safe-area-inset-bottom));padding:6px;margin:auto}
+ #appShell #feedView .feed-wrap{box-sizing:border-box;width:calc(100% - 18px)!important}
+ #appShell #feedView #storiesRail{padding-left:2px!important;padding-right:2px!important}
+}
+@media(min-width:1100px){
+ #appShell #nav54{inset:18px auto 18px 16px;gap:6px;width:210px;padding:20px 10px}
+ #appShell #nav54 #brand54{padding:0 7px!important;margin-bottom:16px}
+ #appShell #nav54 #brand54 .word54{font-size:24px!important}
+ #appShell #nav54 #create54{background:var(--sun55)!important;color:#1b100c!important;box-shadow:var(--cta55)!important;order:1;margin-top:12px}
+ #appShell #nav54 #theme54{order:2}
+ #appShell #feedView .feed-wrap{padding-top:16px!important}
+ #appShell #chatView{margin-left:24px!important;width:calc(100% - 24px)!important}
+ #appShell #chatView .rooms-pane{padding-bottom:16px!important}
+ #appShell #profileView .profile-wrap,#appShell #searchView .search-wrap{margin:20px auto!important;border-radius:30px;overflow:clip;min-height:calc(100% - 40px)}
+}
+@media(min-width:1100px) and (max-width:1160px){
+ #appShell #feedView .feed-wrap{margin-left:34px!important;max-width:510px!important}
+ #appShell #feedView.active #friends52:not(:empty){left:auto;right:26px}
+}
+@media(max-width:500px){
+ #appShell #profileView .profile-wrap,#appShell #searchView .search-wrap,#appShell #chatView .rooms-pane{backdrop-filter:none!important;border:none!important}
+ #appShell #head54 .word54{font-size:clamp(20px,6vw,25px)!important}
+}
+.docs55 .topbar{flex-wrap:wrap;border-radius:26px}
+.docs55 :is(.brand,.card h2,.card strong,h1){color:var(--fg54)}
+.docs55 :is(.card p,.card li,.upd,footer,.navpills a){color:var(--mut54)}
+.docs55 a,.docs55 .navpills a.on{color:var(--accent54)}
+.docs55 .navpills a.on,.docs55 .badge{background:var(--soft54);border-color:var(--line54)}
+.docs55{background-attachment:fixed!important}
+@media(prefers-reduced-motion:no-preference){
+ #appShell :is(#head54,#nav54) button svg,.word54:before,button.choice54{transition:scale .23s,rotate .55s}
+ #appShell :is(#head54,#nav54) button:active svg,button.choice54:active{scale:.91}
+ .word54:hover:before{rotate:90deg}
+ #appShell .view.active{animation:arrive55 .28s ease-out}
+ #authShell #psAuthRoot .psa .pip52{animation:float55 6s ease-in-out infinite alternate!important}
+ #appShell .post-actions .liked svg{animation:heart55 .34s ease-out}
+}
+@keyframes arrive55{from{opacity:.65}to{opacity:1}}
+@keyframes float55{from{translate:0 3px;transform:rotate(-3deg)}to{translate:0 -5px;transform:rotate(3deg)}}
+@keyframes heart55{50%{scale:1.18}}
+@media(prefers-reduced-motion:reduce){#appShell #nav54 .glide55{transition:none}}
+@media(prefers-reduced-transparency:reduce){html:root[data-studio]{--glass55:var(--solid55);--blur55:none;--dense55:var(--solid55)}}
+/* The sidebar is fixed against the viewport, not the scrollable stream. */
+@media(min-width:1100px){
+ #appShell #feedView.active{transform:none!important;translate:none!important;filter:none!important;contain:none!important;backdrop-filter:none!important;will-change:auto!important;perspective:none!important}
+ #appShell #feedView.active #friends52:not(:empty){top:30px}
+}
+#splash .splash-name{background:none!important;color:var(--fg54)!important;-webkit-text-fill-color:currentColor;letter-spacing:-.05em}
+#splash .spinner{border-color:var(--line54);border-top-color:var(--accent54)}
+#appShell #chatView .member-item.active::before,#authShell #psAuthRoot .psa-stepbar i.on{background:var(--paint55)!important;box-shadow:none!important}
+#authShell #psAuthRoot .psa-pin{background:var(--glass55)!important;color:var(--fg54)!important;border:1px solid var(--line54)!important}
+#notifSheet #notifList .day-header,#notifSheet .sheet-head :is(h3,button,svg){color:var(--fg54)!important;-webkit-text-fill-color:currentColor!important}
+#notifSheet #notifList .day-header{font-size:14px!important;text-transform:capitalize;opacity:1!important}
+#notifSheet .sheet-head .ghost-btn{background:var(--soft54)!important}
+#notifSheet #notifList .day-header:before{background:var(--accent54)!important;box-shadow:none!important}
+#appShell :is(#head54,#nav54) button:focus-visible,#authTheme55:focus-visible{outline:3px solid var(--accent54)!important;outline-offset:1px}

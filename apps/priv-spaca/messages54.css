@@ -1,0 +1,168 @@
+/* Direct messages: a flat inbox, a focused thread, and a single input surface. */
+#appShell #chatView{
+  --text:var(--fg54);--muted:var(--mut54);--muted-2:var(--mut54);
+  --chat-grad:linear-gradient(135deg,#5068f6,#753be8);
+  background:var(--bg54)!important;color:var(--fg54)!important;
+}
+#appShell #chatView :is(.rooms-pane,.chat-pane,.chat-header,.messages-scroll,.messages-list){
+  background:var(--bg54)!important;color:var(--fg54)!important;
+  box-shadow:none!important;border:0!important;border-radius:0!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;min-width:0;
+}
+#appShell #chatView .rooms-pane{
+  padding:max(12px,env(safe-area-inset-top)) 0 calc(88px + env(safe-area-inset-bottom))!important;
+  gap:0!important;overflow:auto;overscroll-behavior:contain;
+}
+#appShell #chatView .inbox-greet{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:6px 18px 10px!important;flex-shrink:0;
+}
+#appShell #chatView .ig-t1{font-size:26px!important;font-weight:780!important;letter-spacing:-.045em;color:var(--fg54)!important}
+#appShell #inboxGreetSub{margin:0;color:var(--mut54)!important;font-size:13px!important;font-weight:500}
+#appShell #chatView :is(#inboxSegment,.chat-search,#notesRail,.members-list,.member-item,.room-item,.req-banner){
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+#appShell #chatView #inboxSegment{
+  flex:0 0 44px;min-height:44px!important;height:44px!important;
+  margin:0 0 14px!important;padding:0!important;gap:0!important;
+  border-bottom:1px solid var(--line54)!important;
+}
+#appShell #inboxSegment .inbox-seg-btn{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  min-height:44px!important;height:44px!important;border:0!important;padding:0!important;
+  border-radius:0!important;background:none!important;box-shadow:none!important;
+  border-bottom:2px solid transparent!important;color:var(--mut54)!important;
+  font-size:14px!important;font-weight:600!important;gap:6px!important;
+}
+#appShell #inboxSegment [data-seg=primary]{order:-1}
+#appShell #inboxSegment .inbox-seg-btn.active{border-color:var(--fg54)!important;color:var(--fg54)!important}
+#appShell #inboxSegment .inbox-seg-btn span:not(.seg-badge){font:inherit!important;color:inherit!important}
+#appShell #inboxSegment .seg-badge{margin:0!important;
+  min-width:20px!important;height:20px!important;padding:0 6px!important;
+  font-size:12px!important;color:var(--fg54)!important;background:var(--soft54)!important;box-shadow:none!important;
+}
+#appShell #inboxSegment .inbox-seg-btn svg,
+#appShell #inboxSegment .inbox-seg-btn::before,
+#appShell #chatView .note-avatar::before,
+#appShell #chatView .member-item::before,
+#appShell #chatView .chat-header .avatar::before,
+#appShell #chatView .chat-header::after,
+#appShell #chatView .req-banner::after{display:none!important}
+#appShell #chatView .chat-search{
+  background:var(--soft54)!important;color:var(--mut54)!important;border-radius:14px!important;
+  padding:8px 13px!important;margin:0 16px 8px!important;min-height:40px;
+}
+#appShell #chatView .chat-search:focus-within{outline:2px solid var(--accent54);outline-offset:1px}
+#appShell #chatSearchInput{color:var(--fg54)!important;font-size:16px!important;font-weight:400;min-width:0}
+#appShell #chatSearchInput::placeholder,#appShell #composerInput::placeholder{color:var(--mut54)!important;opacity:1}
+#appShell #chatView .chat-search svg{color:var(--mut54)!important;width:19px;height:19px}
+#appShell #chatView #notesRail{
+  border-bottom:1px solid var(--line54)!important;
+  margin:0 0 5px!important;padding:8px 14px 14px!important;gap:10px!important;
+}
+#appShell #notesRail .note-cell{gap:4px!important}
+#appShell #notesRail .note-bubble{
+  color:var(--fg54)!important;background:var(--soft54)!important;border-radius:14px!important;
+  font-weight:450!important;font-size:12px!important;border:0!important;box-shadow:none!important;
+  padding:7px 10px!important;margin:0 0 -5px!important;z-index:1;
+}
+#appShell #notesRail .note-bubble::after{background:var(--soft54)!important}
+#appShell #notesRail .note-avatar{overflow:visible!important;width:58px!important;height:58px!important;box-shadow:none!important;border:0!important}
+#appShell #notesRail .note-name{color:var(--fg54)!important;font-size:12px!important;font-weight:450!important}
+#appShell #notesRail .note-add-badge{background:var(--fg54)!important;color:var(--bg54)!important;border:2px solid var(--bg54)!important}
+#appShell #chatView .req-banner{margin:4px 0!important;padding:10px 18px!important;color:var(--fg54)!important}
+#appShell #chatView .req-banner :is(.req-ic,.req-chev){background:var(--soft54)!important;color:var(--accent54)!important;box-shadow:none!important}
+#appShell #chatView .members-list{gap:0!important;margin:0!important;padding:0!important}
+#appShell #chatView .member-item{margin:0!important;flex-shrink:0}
+#appShell #chatView .inbox-swipe-content{
+  background:var(--bg54)!important;gap:13px!important;padding:9px 17px!important;border-radius:0!important;
+  min-height:74px;transition:background-color .15s;
+}
+#appShell #chatView .member-item:is(.active,:active) .inbox-swipe-content,
+#appShell #chatView .room-item.active{background:var(--soft54)!important}
+@media(hover:hover){#appShell #chatView .member-item:hover .inbox-swipe-content{background:var(--soft54)!important}}
+#appShell #chatView .member-item .dm-ring{padding:0!important;background:transparent!important;box-shadow:none!important}
+#appShell #chatView .dm-ring .avatar{width:56px!important;height:56px!important;border:0!important;box-shadow:none!important}
+#appShell #chatView .member-item .meta .nm{font-size:15px!important;font-weight:550!important;color:var(--fg54)!important;line-height:1.32}
+#appShell #chatView .member-item .meta :is(.un,.last-msg),#appShell #chatView .member-item .row-time{color:var(--mut54)!important;font-weight:400!important;font-size:14px!important}
+#appShell #chatView .member-item.has-unread .meta :is(.nm,.last-msg){font-weight:700!important;color:var(--fg54)!important}
+#appShell #chatView .member-item .row-unread{background:#405de6!important;color:white!important;box-shadow:none!important}
+#appShell #chatView .room-item{color:var(--fg54)!important;padding:14px 16px!important}
+
+/* Keep menus outside the header's paint box and give controls a stable target. */
+#appShell #chatView .chat-header{
+  z-index:12;contain:none!important;overflow:visible!important;
+  min-height:64px!important;border-bottom:1px solid var(--line54)!important;
+  padding:calc(10px + env(safe-area-inset-top)) 12px 10px!important;
+}
+#appShell #chatView .chat-header :is(.action-circle-btn,.back-btn){
+  box-shadow:none!important;border:none!important;color:var(--fg54)!important;background:none!important;
+  width:38px!important;height:38px!important;flex-shrink:0;
+}
+#appShell #chatView .chat-header-actions{gap:2px!important}
+#appShell #chatView :is(.chat-header-left,.chat-header-profile-tap,.chat-header-text){min-width:0}
+#appShell #chatView .chat-header-left{gap:5px!important}
+#appShell #chatView #chatAvatar{width:40px!important;height:40px!important;flex-shrink:0;border:none!important;box-shadow:none!important}
+#appShell #chatTitle,#appShell #chatSubtitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--fg54)!important;line-height:1.35}
+#appShell #chatTitle{font-size:16px!important;font-weight:700!important}
+#appShell #chatSubtitle{color:var(--mut54)!important;font-weight:450!important;font-size:12px!important}
+#appShell #chatView :is(.chat-dropdown,.call-chooser,.composer-popup-menu){
+  background:var(--bg54)!important;color:var(--fg54)!important;box-shadow:0 6px 30px #070b251a!important;
+  border:1px solid var(--line54)!important;border-radius:18px!important;max-width:calc(100vw - 40px);
+}
+#appShell #chatView :is(.dropdown-item,.call-chooser button,.popup-action-btn){color:var(--fg54)!important}
+#appShell #messagesList .message .bubble{
+  border:none!important;background:var(--soft54)!important;
+  box-shadow:none!important;border-radius:21px!important;color:var(--fg54)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+#appShell #messagesList .message.mine .bubble{
+  background:linear-gradient(115deg,#5055e7,#7135e6)!important;color:white!important;
+}
+#appShell #messagesList .bubble .text{font-size:15px!important;font-weight:450!important;line-height:1.42;overflow-wrap:anywhere}
+#appShell #messagesList .message.mine>.avatar{display:none!important}
+#appShell #messagesList .message.mine .bubble-wrap{max-width:calc(100% - 58px)!important}
+#appShell #messagesList :is(.day-divider,.time,.author-line){color:var(--mut54)!important;font-size:12px!important;font-weight:450!important}
+#appShell #messagesList .react53{
+  border:none!important;background:none!important;box-shadow:none!important;
+  color:var(--mut54)!important;top:auto;bottom:22px;
+}
+#appShell #messagesList .react53:is(:hover,:focus-visible){color:var(--fg54)!important;background:var(--soft54)!important}
+#appShell #messagesList .message-reaction-badge{background:var(--bg54)!important;border:1px solid var(--line54)!important;color:var(--fg54)!important;box-shadow:none!important}
+#appShell #chatView #composer{
+  width:calc(100% - 24px)!important;margin:10px auto calc(12px + env(safe-area-inset-bottom))!important;
+  border:1px solid var(--line54)!important;background:var(--soft54)!important;
+  box-shadow:none!important;backdrop-filter:none!important;padding:4px!important;gap:4px!important;
+  min-height:50px!important;border-radius:28px!important;align-items:center;
+}
+#appShell #chatView #composer :is(#composerAddBtn,#sendBtn,#micBtn){
+  height:40px!important;width:40px!important;min-width:40px!important;min-height:40px!important;
+  flex:0 0 40px!important;padding:0!important;border:0!important;box-shadow:none!important;
+  border-radius:50%!important;
+}
+#appShell #chatView :is(#composerAddBtn,#sendBtn){background:#464ee7!important;color:#fff!important}
+#appShell #chatView :is(#composerAddBtn,#sendBtn) svg{color:#fff!important;width:22px!important;height:22px!important}
+#appShell #chatView #micBtn:not(.recording){background:none!important;color:var(--fg54)!important}
+#appShell #chatView #micBtn:not(.recording) svg{color:var(--fg54)!important}
+#appShell #chatView #composer .composer-input-section{min-width:0;flex:1;background:none!important;border:none!important}
+#appShell #chatView #composerInput{
+  padding:9px 6px!important;min-height:40px!important;line-height:22px!important;color:var(--fg54)!important;
+  font-size:16px!important;font-weight:400!important;background:none!important;border:none!important;box-shadow:none!important;
+}
+#appShell #chatView #composer:focus-within{border-color:var(--accent54)!important}
+#appShell #chatView :is(#record53,#attachPreview,#replyBanner){
+  background:var(--soft54)!important;color:var(--fg54)!important;box-shadow:none!important;border:0!important;
+}
+.message-action-sheet .message-action-panel{background:var(--bg54)!important;color:var(--fg54)!important;border:1px solid var(--line54)!important}
+.message-action-sheet .message-action-item:not(.danger){color:var(--fg54)!important}
+@media(min-width:821px){
+  #appShell #chatView.active{grid-template-columns:clamp(300px,28vw,396px) minmax(0,1fr)!important}
+  #appShell #chatView .rooms-pane{border-right:1px solid var(--line54)!important}
+  #appShell #chatView .chat-header{padding:16px 20px!important}
+  #appShell #chatView #composer{width:calc(100% - 40px)!important;margin-bottom:20px!important}
+  #appShell #chatView #messagesScroll{padding-inline:22px!important}
+  #appShell #chatView .message .bubble-wrap{max-width:min(75%,620px)!important}
+}
+@media(min-width:1100px){#appShell #chatView .rooms-pane{padding-bottom:30px!important}}
+@media(min-width:821px) and (max-width:1099px){#appShell #chatView .chat-pane{padding-bottom:78px!important}}

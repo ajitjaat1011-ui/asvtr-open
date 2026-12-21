@@ -1,0 +1,266 @@
+/* The home stream uses a single surface. Media sets the post's height. */
+#appShell #feedView {
+  --gutter54:14px;
+  --mediaRadius54:0px;
+}
+#appShell #feedView #storiesRail,
+#appShell #feedView #feedList,
+#appShell #feedView .post-card,
+#appShell #feedView .post-actions,
+#appShell #feedView .post-header-more,
+#appShell #feedView .post-img-wrap,
+#appShell #feedView #inlineComposerCard,
+#appShell #feedView .feed-empty-glass {
+  border:0!important;
+  border-radius:0!important;
+  background:none!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  color:var(--fg54)!important;
+  margin:0!important;
+}
+#appShell #feedView :is(.post-card,.stories-rail,.post-header-more,.post-actions,.story-ring,.post-header-avatar,.story-cell)::before,
+#appShell #feedView :is(.post-card,.stories-rail,.post-header-more,.post-actions,.story-ring,.post-header-avatar,.story-cell)::after {
+  content:none!important;
+}
+#appShell #feedView #storiesRail {
+  display:flex;
+  width:100%;
+  box-sizing:border-box;
+  overflow-x:auto;
+  gap:10px!important;
+  padding:10px 12px 14px!important;
+  border-bottom:1px solid var(--line54)!important;
+  scroll-snap-type:x proximity;
+  scroll-padding:12px;
+  scrollbar-width:none;
+}
+#appShell #feedView #storiesRail::-webkit-scrollbar{display:none}
+#appShell #storiesRail .story-cell{
+  flex:0 0 74px;
+  width:74px!important;
+  gap:6px!important;
+  scroll-snap-align:start;
+  padding:0;
+}
+#appShell #storiesRail .story-cell .story-ring{
+  width:72px!important;
+  height:72px!important;
+  box-sizing:border-box;
+  padding:3px!important;
+  border-radius:50%!important;
+  border:0!important;
+  background:conic-gradient(from 210deg,#ffb436,#ff5343,#eb167c,#9845e8,#fb2365,#ffb436)!important;
+  box-shadow:none!important;
+}
+#appShell #storiesRail .story-ring.viewed{
+  padding:1px!important;
+  background:var(--line54)!important;
+}
+#appShell #storiesRail .story-cell.me .story-ring{background:none!important}
+#appShell #storiesRail .story-ring .avatar-inner{
+  box-sizing:border-box;
+  border:3px solid var(--bg54)!important;
+  border-radius:50%!important;
+  color:white;
+  box-shadow:none!important;
+  font-size:19px;
+  font-weight:650;
+}
+#appShell #storiesRail .story-ring .add-badge{
+  background:var(--fg54)!important;
+  color:var(--bg54)!important;
+  width:25px;
+  height:25px;
+  right:1px;
+  bottom:1px;
+  font:600 18px/1 system-ui;
+  border:2px solid var(--bg54)!important;
+  text-shadow:none;
+  box-shadow:none!important;
+}
+#appShell #storiesRail .story-cell .lbl{
+  font-size:12px!important;
+  font-weight:450!important;
+  line-height:16px;
+  color:var(--fg54)!important;
+  max-width:74px;
+  white-space:nowrap;
+}
+#appShell #storiesRail .viewed + .lbl{color:var(--mut54)!important}
+#appShell #feedView #feedList{
+  width:100%;
+  padding:0!important;
+  gap:0!important;
+}
+#appShell #feedView .post-card{
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  padding:0 0 9px!important;
+  border-bottom:1px solid var(--line54)!important;
+  transform:none!important;
+  animation:none!important;
+  contain-intrinsic-size:auto 180px;
+}
+#appShell #feedView .post-card:has(.post-img-wrap){contain-intrinsic-size:auto 540px}
+#appShell #feedView .post-card .post-header-row{
+  padding:11px var(--gutter54) 10px!important;
+  margin:0!important;
+  min-height:0!important;
+  gap:10px!important;
+}
+#appShell #feedView .post-header-avatar,
+#appShell #feedView .post-header-avatar .avatar.md{
+  width:36px!important;
+  height:36px!important;
+  border:0!important;
+  border-radius:50%!important;
+  box-shadow:none!important;
+  font-size:13px!important;
+}
+#appShell #feedView .post-header-info{
+  display:flex;
+  flex-direction:row;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:flex-start;
+  gap:2px 6px;
+  min-width:0;
+}
+#appShell #feedView .post-header-userline{max-width:calc(100% - 85px);align-self:center}
+#appShell #feedView :is(.post-header-username,.post-caption .author,.preview-comment .author){
+  font-size:14px!important;
+  line-height:20px;
+  font-weight:700!important;
+  color:var(--fg54)!important;
+  -webkit-text-fill-color:currentColor!important;
+  background:none!important;
+}
+#appShell #feedView .post-header-info .post-time{
+  margin:0!important;
+  padding:0!important;
+  font-size:13px!important;
+  font-weight:400;
+  letter-spacing:0!important;
+  white-space:nowrap;
+  color:var(--mut54)!important;
+}
+#appShell #feedView .post-time::before{content:'·';margin-right:6px}
+#appShell #feedView .post-music-inline{order:3;flex-basis:100%;color:var(--fg54)!important}
+#appShell #feedView .post-header-more{
+  min-height:40px;
+  min-width:40px;
+  margin-right:-8px!important;
+}
+#appShell #feedView .post-header-more svg{width:22px!important;height:22px!important;rotate:90deg;color:inherit!important}
+#appShell #feedView .post-img-wrap{
+  border-radius:var(--mediaRadius54)!important;
+  background:var(--soft54)!important;
+  max-height:80dvh!important;
+}
+#appShell #feedView .post-img-wrap .post-img{
+  max-height:80dvh!important;
+  object-fit:contain!important;
+  border-radius:0!important;
+  transform:none!important;
+}
+#appShell #feedView .post-img-wrap video{background:#070707!important}
+#appShell #feedView .post-card .post-actions{
+  height:46px;
+  padding:0 max(0px,calc(var(--gutter54) - 9px))!important;
+  margin:0!important;
+  gap:4px;
+}
+#appShell #feedView .post-actions .action-grp{gap:0}
+#appShell #feedView .post-actions .act-btn{
+  color:var(--fg54)!important;
+  padding:8px 9px!important;
+  min-width:42px;
+  min-height:44px;
+  width:auto!important;
+  box-shadow:none!important;
+  font-size:13px;
+  font-weight:600;
+  gap:5px;
+}
+#appShell #feedView .post-actions .act-btn svg{
+  width:24px!important;
+  height:24px!important;
+  stroke-width:2!important;
+  color:inherit!important;
+}
+#appShell #feedView .post-actions .act-btn.liked{color:#f12651!important}
+#appShell #feedView .post-actions :is(.liked,.saved) svg{stroke:currentColor!important;fill:currentColor!important}
+#appShell #feedView .post-card :is(.liked-by,.post-caption,.preview-comment,.view-comments){
+  margin:0!important;
+  padding:0 var(--gutter54) 4px!important;
+  color:var(--fg54)!important;
+  font-size:14px!important;
+  line-height:1.45!important;
+  font-weight:400!important;
+  text-align:left;
+}
+#appShell #feedView .post-card :is(.view-comments,.more-link,.liked-by .txt){font-size:14px!important;color:var(--mut54)!important}
+#appShell #feedView .post-card .liked-by strong{color:var(--fg54)!important}
+#appShell #feedView .post-card:not(:has(.post-img-wrap)) .post-caption{
+  font-size:16px!important;
+  line-height:1.44!important;
+  padding:0 var(--gutter54) 3px!important;
+}
+#appShell #feedView .post-card:has(.post-img-wrap) .post-caption{order:1}
+#appShell #feedView .post-card:has(.post-img-wrap) .post-caption>.author{display:inline;margin-right:6px}
+#appShell #feedView .post-card :is(.view-comments,.preview-comments,.post-add-comment){order:2}
+#appShell #feedView #inlineComposerCard{
+  padding:14px var(--gutter54)!important;
+  border-bottom:1px solid var(--line54)!important;
+}
+#appShell #feedView #inlineComposerCard :is(.ghost-btn,.composer-card-meta){color:var(--fg54)!important}
+#appShell #feedView #inlineComposerCard :is(.small,.muted,#postAttachStatus){color:var(--mut54)!important}
+#appShell #feedView #inlineComposerCard #postInput{
+  background:var(--soft54)!important;
+  color:var(--fg54)!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:14px!important;
+  padding:14px;
+  font:inherit;
+  font-size:16px;
+  width:100%;
+  resize:vertical;
+  min-height:104px;
+}
+#appShell #feedView #inlineComposerCard #postInput::placeholder{color:var(--mut54)!important}
+#appShell #feedView .composer-card-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#appShell #feedView .composer-card-actions>div:last-child{margin-left:auto}
+#appShell #feedView #postSubmitBtn{
+  background:var(--accent54)!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:11px!important;
+  font-weight:650;
+  padding:10px 20px;
+}
+#appShell #feedView .feed-empty-glass{padding:36px var(--gutter54)!important;text-align:center}
+#appShell #feedView .feed-empty-glass p{color:var(--mut54)!important}
+@media(min-width:640px){
+  #appShell #feedView{--mediaRadius54:5px;--gutter54:0px}
+  #appShell #feedView #storiesRail{padding:14px 0 18px!important;gap:15px!important}
+  #appShell #feedView .post-card .post-header-row{padding:17px 0 12px!important}
+  #appShell #feedView .post-card{padding-bottom:16px!important}
+  #appShell #feedView .post-header-more{margin-right:0!important}
+}
+#appShell #feedView .post-img-wrap img.post-img{background:var(--soft54)!important}
+#appShell #feedView .post-actions .act-btn{border:0!important;background:transparent!important;backdrop-filter:none!important}
+#appShell #feedView .post-actions .act-btn::before,
+#appShell #feedView .post-actions .act-btn::after{content:none!important}
+#appShell #feedView .post-header-more svg{opacity:1!important}
+#appShell #feedView .post-header-more svg *{opacity:1!important;animation:none!important}
+#appShell #feedView .preview-comment{overflow-wrap:anywhere}
+#appShell #feedView #storiesRail:has(>.story-cell:only-child){justify-content:flex-start}
+@media(min-width:640px){
+  #appShell #feedView .post-card .post-actions{margin:2px 0 0!important}
+  #appShell #feedView .post-actions .action-grp:first-child>button:first-child{justify-content:flex-start;padding-left:1px!important}
+  #appShell #feedView .post-actions .action-grp:last-child>button:last-child{justify-content:flex-end;padding-right:1px!important}
+}

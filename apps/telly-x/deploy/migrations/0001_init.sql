@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, email TEXT UNIQUE, name TEXT, salt TEXT, pass_hash TEXT, created_at INTEGER);
+CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, user_id TEXT, created_at INTEGER);
+CREATE TABLE IF NOT EXISTS tasks(id TEXT, uid TEXT, json TEXT, updated_at INTEGER, deleted INTEGER DEFAULT 0, PRIMARY KEY(id,uid));
+CREATE TABLE IF NOT EXISTS meta(uid TEXT PRIMARY KEY, json TEXT, updated_at INTEGER);

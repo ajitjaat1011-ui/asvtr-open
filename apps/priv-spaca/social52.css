@@ -1,0 +1,129 @@
+/* Priv Spaca • Pip */
+:root{
+ --ink52:#141b39;--dim52:#55617c;--blue52:#4146cd;--soft52:#e5eaff;--edge52:#ffffffc9;--panel52:#ffffffdf;--pure52:#fff;
+ --air52:radial-gradient(ellipse at 88% 0%,#c0f6ed,transparent 43%),radial-gradient(ellipse at 0 25%,#caceff,transparent 51%),#eef3ff;
+ --shadow52:0 8px 29px #24326a0d,inset 0 1px 0 var(--edge52)
+}
+:root[data-theme=dark]{--ink52:#f2f5ff;--dim52:#b6c4de;--blue52:#afb8ff;--soft52:#343763;--edge52:#ffffff19;--panel52:#191e36ed;--pure52:#222942;--air52:radial-gradient(ellipse at 90% 0%,#123d46,transparent 43%),radial-gradient(ellipse at 0 15%,#292453,transparent 56%),#0b1020}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--ink52:#f2f5ff;--dim52:#b6c4de;--blue52:#afb8ff;--soft52:#343763;--edge52:#ffffff19;--panel52:#191e36ed;--pure52:#222942;--air52:linear-gradient(150deg,#222748,#0b1020)}}
+#authShell #psAuthRoot .psa,#appShell,#splash{--v:var(--blue52);--l:var(--soft52);--txt:var(--ink52);--sub:var(--dim52);--veil:var(--panel52);--edge51:var(--edge52);background:var(--air52)!important;color:var(--ink52)!important}
+#psAuthRoot .psa .psa-split-col{display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:min(100%,470px);margin:auto;gap:15px;padding:20px 16px max(22px,env(safe-area-inset-bottom))}
+#psAuthRoot .psa .psa-word-stage{display:flex!important;flex-direction:column;align-items:center;justify-content:center;padding:0;min-height:0;width:100%}
+#psAuthRoot .psa .psa-auth-card{width:100%;max-width:none;padding:22px;border-radius:32px!important;backdrop-filter:blur(26px)}
+#psAuthRoot :is(.psa-orb,.psa-grain,.psa-split-bg),#psAuthRoot .psa-mode-login .psa-panel-head,#psAuthRoot .psa-mode-signup .psa-panel-head{display:none!important}
+#psAuthRoot :is(.psa-mode-signup,.psa-mode-login) .psa-panel-body{margin-top:17px}
+#psAuthRoot .psa .psa-auth-tabs{background:var(--soft52)!important;border-radius:24px!important;padding:4px}
+#psAuthRoot .psa .psa-auth-tabs button{border-radius:23px!important;color:var(--dim52)!important}
+#psAuthRoot .psa .psa-auth-tabs button[aria-selected=true]{background:var(--pure52)!important;color:var(--ink52)!important;box-shadow:0 2px 9px #0b1f5219!important}
+#psAuthRoot .psa .psa-cta,#appShell #floatingAddBtn,#appShell .ig-action-btn.primary{background:linear-gradient(154deg,#656ffc,#3936ce 80%)!important;color:white!important;box-shadow:0 6px 16px #303dd22e,inset 0 2px 3px #ffffff55!important}
+#psAuthRoot .psa .psa-row{border-radius:19px!important;border:1px solid var(--soft52)!important;background:var(--pure52)!important;margin:9px 0}
+#psAuthRoot .psa .psa-gin{color:var(--ink52)!important}
+#psAuthRoot .psa .psa-cap{font-size:11px;letter-spacing:0;text-transform:none}
+#psAuthRoot .psa .psa-legal{display:block;margin-top:16px}
+#psAuthRoot .psa .psa-minimal-foot{margin:0}
+#psAuthRoot .psa .psa-legal button{color:var(--blue52)!important}
+.pip52{width:clamp(140px,25vh,256px);aspect-ratio:340/275;background:url(/pip.webp) center/100% no-repeat;filter:drop-shadow(0 12px 13px #14257226)}
+#psAuthRoot .psa:not(.psa-mode-login) .pip52{width:100px}
+.logo52,#appShell #brandWordmark.logo52{font:900 36px/1.16 var(--font-display,system-ui);color:var(--ink52)!important;letter-spacing:-.072em;text-transform:lowercase;background:none!important;border:none;padding:0;-webkit-text-fill-color:currentColor;animation:none!important}
+.logo52 span{color:var(--blue52)}
+#appShell #brandWordmark.logo52{font-size:26px;cursor:pointer}
+.pipmark52,.splashpip52{border-radius:32%;object-fit:cover}
+.splashpip52{width:84px;display:block;margin:0 auto 16px}
+#splash .splash-name{color:var(--ink52);font-size:18px;letter-spacing:.02em}
+@keyframes pipSpin52{to{background-position:100% 50%}}
+@keyframes drift52{to{translate:0 -5px}}
+@keyframes arrive52{from{translate:0 9px;opacity:.45}}
+@media(prefers-reduced-motion:no-preference){
+ .pip52{background-image:url(/pip-motion.webp);background-size:1700% 100%;background-position:0 50%;animation:pipSpin52 1.5s steps(16,end) infinite alternate,drift52 1.8s ease-in-out infinite alternate}
+ .pip52:hover{animation-duration:.75s,1s}
+ #appShell .view.active :is(.post-card,.search-wrap,.inbox-greet,.aura-head){animation:arrive52 .32s ease-out}
+ #appShell .post-card:nth-child(2){animation-delay:50ms}
+ #appShell .story-cell:active,#appShell button:active .glyph52{scale:.89}
+ #appShell .story-cell,#appShell .glyph52{transition:scale .23s ease}
+}
+#appShell:not(.owner52) :is(#adminNavBtn,#topAdminBtn),#appShell #topAdminBtn,#appShell .bottom-nav-pill button::before,#appShell .bottom-nav-pill button::after,#appShell .bottom-nav-pill::before,#appShell .bottom-nav-pill::after,#appShell .topbar::before,#appShell .topbar::after{display:none!important}
+#appShell :is(.view,.feed-wrap,.feed-list,.profile-wrap,.search-wrap,.rooms-pane,.profile-mode,.aura-head,.ig-profile-meta,.ig-discover-section,.profile-titlebar,.stories-rail){background:transparent!important;box-shadow:none!important;color:var(--ink52)!important}
+#appShell .feed-wrap{max-width:644px;padding-bottom:130px!important}
+#appShell .topbar{background:none!important;box-shadow:none!important;backdrop-filter:none!important;border:none!important;margin:8px 12px!important;padding:0 4px!important;height:58px}
+#appShell .brand-wrap{gap:9px}
+#appShell .orbit-top-actions .ghost-btn{border:none!important;background:var(--panel52)!important;color:var(--ink52)!important;height:42px;width:42px;box-shadow:var(--shadow52)!important;border-radius:50%!important}
+#appShell .stories-rail{padding:10px 12px 16px!important;gap:6px!important}
+#appShell .story-ring:not(.viewed){background:conic-gradient(#5143ff,#9887ff,#25d5bf,#5652ff)!important;box-shadow:none!important}
+#appShell .story-ring .avatar-inner{border-color:var(--pure52)!important}
+#appShell .quick52,#appShell :is(.post-card,.feed-empty-glass,.composer-card,.chat-search,.search-bar,.search-results>li,.inbox-segment,.notes-rail,.member-item,.ig-tabs){background:var(--panel52)!important;box-shadow:var(--shadow52)!important;border:1px solid var(--edge52)!important;border-radius:24px!important;color:var(--ink52)!important}
+.quick52{display:flex;align-items:center;margin:0 12px 12px;padding:7px 9px;gap:4px}
+.quick52 button{display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;color:var(--dim52);min-height:42px;font-size:14px;padding:0 6px;cursor:pointer}
+.quick52 button:first-child{flex:1;justify-content:flex-start}
+.quick52 #note52{color:var(--blue52);background:var(--soft52);padding:0 14px;border-radius:21px;font-weight:700}
+.quick52 svg{width:19px;height:19px}
+.quick52:has(+ #inlineComposerCard:not(.hidden)){display:none}
+#appShell .post-card{padding:12px 15px 9px!important;margin-block:0!important;overflow:hidden}
+#appShell .post-header-row{padding:0!important;min-height:48px!important;height:auto!important;background:none!important}
+#appShell .post-header-avatar{padding:0!important;background:none!important;box-shadow:none!important;width:42px!important;height:42px!important}
+#appShell .post-header-avatar .avatar{width:42px;height:42px}
+#appShell :is(.post-header-username,.post-caption,.post-header-more,.act-btn:not(.liked,.saved),.ig-t1,.ig-name,.stat-btn,.search-greet,.inbox-swipe-content .meta,.bn-label){color:var(--ink52)!important}
+#appShell .post-caption{font-size:17px!important;font-weight:450!important;line-height:1.45;padding:12px 2px!important;overflow-wrap:anywhere}
+#appShell .post-caption>.author{display:none}
+#appShell .post-header-info .post-time{padding:0!important;margin:0!important;color:var(--dim52)!important;font-size:12px;line-height:1.35;height:auto;text-transform:none;letter-spacing:0}
+#appShell .post-actions{height:45px;padding:0!important;border-top:1px solid var(--soft52);background:none!important}
+#appShell .post-actions .act-btn{min-width:40px;min-height:40px}
+#appShell .post-add-comment:not(:focus-within):has(input:placeholder-shown){display:none!important}
+#appShell .post-actions :is(.act-btn,.act-btn svg){background:none!important;box-shadow:none!important}
+#appShell .liked-by{padding:0 2px 6px}
+#appShell .notes-rail{min-height:0!important;height:auto!important;padding:10px 8px!important;margin-bottom:12px}
+#appShell .inbox-swipe-content{background:var(--pure52)!important;box-shadow:none!important}
+#appShell .inbox-segment{padding:4px!important;height:56px!important}
+#appShell .inbox-seg-btn{height:46px!important;border-radius:20px!important;background:none!important;box-shadow:none!important;color:var(--dim52)!important}
+#appShell .inbox-seg-btn.active{background:var(--soft52)!important;color:var(--blue52)!important}
+#appShell .inbox-seg-btn svg{width:22px!important;height:22px!important;background:none!important;color:inherit!important;padding:0!important;box-shadow:none!important}
+#appShell .aura-cover{background:linear-gradient(130deg,#4a4ddc,#8877ff 46%,#33dbbe)!important;border-radius:24px!important;margin:0 12px;overflow:hidden}
+#appShell .aura-mandala{display:none}
+#appShell .aura-stats{translate:0 20px}
+#appShell .aura-row{margin-bottom:20px}
+#appShell .profile-mood-bubble{top:-35px;left:20px;min-width:86px;background:var(--pure52)!important;color:var(--ink52)!important}
+#appShell .bottom-nav-wrap{background:none!important;box-shadow:none!important;backdrop-filter:none!important;border:none!important;pointer-events:none}
+#appShell .bottom-nav-pill{width:min(460px,100%)!important;pointer-events:auto;display:flex!important;align-items:center;justify-content:space-evenly;gap:2px;height:72px!important;padding:6px!important;border:1px solid var(--edge52)!important;border-radius:34px!important;background:var(--panel52)!important;box-shadow:0 10px 32px #18204b25,inset 0 1px 0 var(--edge52)!important;backdrop-filter:blur(28px) saturate(165%)}
+#appShell .bottom-nav-pill button.bn-btn{position:relative;top:auto;display:flex;flex:1;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-width:0!important;height:56px!important;background:none!important;color:var(--dim52)!important;box-shadow:none!important;border:0!important;transform:none!important;padding:0!important;margin:0!important}
+#appShell .bottom-nav-pill .bn-label{font-size:11px!important;font-weight:650;line-height:1.25;color:inherit!important;opacity:1!important}
+#appShell .bottom-nav-pill .bn-btn.active{background:var(--soft52)!important;color:var(--blue52)!important;border-radius:26px!important}
+#appShell .bottom-nav-pill .glyph52{width:24px;height:24px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#appShell #floatingAddBtn{display:flex;align-items:center;justify-content:center;position:static!important;flex:0 0 48px;width:48px!important;height:48px!important;border-radius:18px!important;transform:none!important;margin:0 3px!important;translate:none!important;border:none!important}
+#appShell #floatingAddBtn .bn-label{display:none}
+#appShell #bnMeAvatar{height:24px!important;width:24px!important;border-radius:50%!important;box-shadow:none!important;border:0!important}
+@media(max-width:365px){.quick52 button{font-size:12px;gap:4px}.quick52 #note52{padding:0 9px}#appShell #brandWordmark.logo52{font-size:22px}}
+@media(min-width:1120px){
+ #appShell:has(#feedView.active) .bottom-nav-wrap{position:fixed!important;inset:100px auto auto calc(50% - 544px)!important;width:190px!important;height:auto!important;padding:0!important}
+ #appShell:has(#feedView.active) .bottom-nav-pill{flex-direction:column;height:auto!important;padding:10px!important;gap:5px}
+ #appShell:has(#feedView.active) .bottom-nav-pill button:is(.bn-btn,#floatingAddBtn){flex:auto!important;flex-direction:row!important;justify-content:flex-start!important;gap:14px!important;width:100%!important;padding:0 20px!important}
+ #appShell:has(#feedView.active) .bottom-nav-pill button .bn-label{display:block!important;font-size:15px!important}
+}
+#friends52{display:none}
+@media(min-width:1120px){
+ #feedView.active #friends52:not(:empty){position:fixed;top:100px;left:calc(50% + 346px);width:min(230px,calc(50% - 365px));display:grid;gap:5px;padding:14px;background:var(--panel52);border-radius:26px;border:1px solid var(--edge52);max-height:calc(100dvh - 125px);overflow:auto}
+ #friends52 h2{font-size:18px;letter-spacing:-.04em;margin:4px 5px 10px}
+ #friends52 button{background:none;display:flex;align-items:center;gap:10px;width:100%;padding:6px;border:0;border-radius:16px;color:var(--ink52);font-size:15px;font-weight:650;cursor:pointer;min-width:0}
+ #friends52 button span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #friends52 button:last-child,#friends52 button:hover{background:var(--soft52);color:var(--blue52)}
+ #friends52 button:last-child{justify-content:center;min-height:40px;margin-top:7px}
+}
+#appShell .bottom-nav-pill{position:relative!important;isolation:isolate}
+#appShell .bottom-nav-pill:has(.glider52:not([hidden])) .bn-btn.active{background:transparent!important}
+.glider52{position:absolute;inset:0 auto auto 0;background:var(--soft52);border-radius:25px;pointer-events:none;z-index:-1;box-shadow:inset 0 1px 1px var(--edge52)}
+@media(prefers-reduced-motion:no-preference){.glider52{transition:transform .39s cubic-bezier(.2,.91,.25,1.09),width .26s,height .26s}}
+#appShell .post-header-info .post-time{opacity:1!important}
+#appShell :is(.sr-pill.follow,.ig-discover-card button:not(.ghost-btn),#postSubmitBtn){background:#464bdc!important;color:#fff!important}
+#appShell .member-item{overflow:hidden!important}
+#appShell .profile-mood-bubble{top:-44px!important}
+#appShell .ig-discover-head,#appShell .search-divider,#appShell .search-online-head{color:var(--dim52)!important;opacity:1!important}
+#appShell .bn-label{text-transform:none!important}
+#appShell #inlineComposerCard{margin:0 12px 14px;scroll-margin:20px}
+#appShell #postInput{color:var(--ink52)!important}
+#appShell #postInput::placeholder{color:var(--dim52)!important}
+#psAuthRoot .psa .psa-stepbar{margin:0 0 12px!important}
+#psAuthRoot .psa .psa-word-stage,#psAuthRoot .psa .psa-auth-card{flex-shrink:0}
+@media(max-height:720px){
+ #psAuthRoot .psa .pip52{width:105px}
+ #psAuthRoot .psa .psa-split-col{padding-top:8px;gap:10px;justify-content:safe center}
+ #psAuthRoot .psa .psa-auth-card{padding:16px}
+}
+@media(prefers-reduced-transparency:reduce){#appShell,#authShell #psAuthRoot .psa{--panel52:var(--pure52)}}

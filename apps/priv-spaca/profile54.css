@@ -1,0 +1,158 @@
+/* Shared profile hierarchy for account owners and visitors. */
+#appShell :is(#profileView,#userProfileSheet,#searchView) {
+  --pad54:clamp(14px,4vw,24px);
+  --avatar54:clamp(74px,22vw,94px);
+  background:var(--bg54)!important;
+  color:var(--fg54)!important;
+}
+#appShell #profileView .profile-wrap,#userProfileSheet .up-body,#userProfileSheet .up-header {
+  box-sizing:border-box;width:100%;max-width:850px;margin-inline:auto;
+  background:var(--bg54)!important;color:var(--fg54)!important;
+}
+#appShell #profileView .profile-wrap {padding:0 0 calc(84px + env(safe-area-inset-bottom))!important}
+#appShell #profileView :is(.profile-titlebar,.profile-edit-header),#userProfileSheet .up-header {
+  min-height:56px;padding:calc(6px + env(safe-area-inset-top)) var(--pad54) 6px!important;
+  border:0!important;box-shadow:none!important;gap:6px;background:var(--bg54)!important;
+}
+#appShell #profileView .profile-titlebar-center {
+  order:-1;margin-right:auto;min-width:0;font-size:22px!important;letter-spacing:-.04em;
+  color:var(--fg54)!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;
+}
+#profileTitleUsername {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#appShell #profileView .profile-titlebar-center::before,
+#appShell #profileView .profile-titlebar-center>svg,
+#appShell #profileView .ig-profile-meta .ig-name::after,
+#appShell #profileHandle,#appShell #profileMoodBubble,
+#userProfileSheet .aura-mandala {display:none!important}
+#appShell #profileView .profile-titlebar .ghost-btn,#userProfileSheet .up-header .ghost-btn {
+  flex:none;width:40px!important;height:40px!important;background:none!important;box-shadow:none!important;
+  color:var(--fg54)!important;border:0!important;
+}
+#appShell :is(#profileView,#userProfileSheet) .aura-cover {
+  height:clamp(100px,29vw,180px)!important;margin:0!important;border-radius:0!important;
+  background:var(--soft54)!important;
+}
+#appShell :is(#profileView,#userProfileSheet) .aura-cover:has(.profile-cover.hidden) {display:none!important}
+#appShell :is(#profileView,#userProfileSheet) .aura-row {
+  display:flex;align-items:center;gap:clamp(8px,3vw,22px);
+  padding:8px var(--pad54) 0!important;margin:0!important;
+}
+#appShell :is(#profileView,#userProfileSheet) .aura-cover:has(.profile-cover:not(.hidden))+.aura-row {
+  margin-top:-24px!important;align-items:flex-end;
+}
+#appShell :is(#profileView,#userProfileSheet) .aura-row .avatar.xxl {
+  width:var(--avatar54)!important;height:var(--avatar54)!important;flex:none;
+  border:3px solid var(--bg54)!important;border-radius:50%!important;box-shadow:0 0 0 1px var(--line54)!important;
+}
+#appShell #profileAddStoryBtn {background:var(--fg54)!important;color:var(--bg54)!important;border:2px solid var(--bg54)!important;box-shadow:none!important}
+#appShell :is(#profileView,#userProfileSheet) .aura-stats {
+  translate:none;display:grid;grid-template-columns:.8fr 1.1fr 1.1fr;gap:2px;padding:0;
+}
+#appShell :is(#profileView,#userProfileSheet) .aura-stats .stat-btn {
+  min-width:0;padding:5px 0;height:auto;box-shadow:none!important;border:0;background:none!important;color:var(--fg54)!important;
+}
+#appShell :is(#profileView,#userProfileSheet) .stat-btn strong {font-size:18px!important;font-weight:700!important;color:inherit!important}
+#appShell :is(#profileView,#userProfileSheet) .stat-btn span {font-size:clamp(11px,3.2vw,14px)!important;color:inherit!important;font-weight:450;letter-spacing:0}
+#appShell :is(#profileView,#userProfileSheet) .ig-profile-meta {padding:10px var(--pad54) 4px!important}
+#appShell :is(#profileView,#userProfileSheet) .ig-profile-meta :is(.ig-name,.ig-bio) {
+  color:var(--fg54)!important;font-size:14px!important;font-weight:700!important;line-height:1.37;overflow-wrap:anywhere;
+}
+#appShell :is(#profileView,#userProfileSheet) .ig-profile-meta .ig-bio {font-weight:400!important;margin-top:2px!important}
+#appShell #profileAddNoteBtn {background:transparent!important;box-shadow:none!important;color:var(--fg54)!important;border:1px solid var(--line54)!important;padding:6px 12px}
+#appShell :is(#profileView,#userProfileSheet) .ig-profile-actions {padding:10px var(--pad54)!important;gap:6px!important}
+#appShell :is(#profileView,#userProfileSheet) .ig-action-btn,
+#appShell #searchView .sr-pill,#appShell #profileView .discover-follow-btn {
+  color:var(--fg54)!important;background:var(--soft54)!important;border:0!important;border-radius:9px!important;
+  box-shadow:none!important;font-size:14px!important;font-weight:650!important;min-height:36px;padding:8px 10px!important;
+}
+#appShell #profileView #discoverToggleBtn {width:40px;flex:0 0 40px}
+#appShell #userProfileSheet #upFollowBtn.primary,
+#appShell #searchView .sr-pill.follow,#appShell #profileView .discover-follow-btn:not(.following),
+#appShell #profileView #profileForm>button[type=submit],#appShell #profileView .grid-empty-cta {
+  color:white!important;background:var(--accent54)!important;box-shadow:none!important;border-radius:9px!important;
+}
+#appShell :is(#profileView,#userProfileSheet) .pins53 {padding:8px var(--pad54) 14px;gap:12px}
+#appShell :is(#profileView,#userProfileSheet) .pins53 button {min-width:68px;max-width:76px;color:var(--fg54);font-size:14px}
+#appShell :is(#profileView,#userProfileSheet) .round53 {
+  background:var(--soft54);color:var(--fg54);border:3px solid var(--bg54);box-shadow:0 0 0 1px var(--line54);
+}
+#appShell #profileView .pins53 .add53 {
+  padding:0;font-size:12px;background:none;font-weight:500;line-height:1.5;
+}
+#appShell #profileView .pins53 .add53::before {
+  content:"+";display:grid;place-items:center;box-sizing:border-box;width:58px;height:58px;
+  border:1px solid var(--line54);border-radius:50%;font-size:32px;font-weight:300;line-height:1;
+}
+#appShell #profileView .pins53 .add53:only-child {
+  display:flex;gap:6px;font-size:14px;max-width:none;
+}
+#appShell #profileView .pins53 .add53:only-child::before{display:none}
+#appShell #profileView .ig-tabs {
+  display:flex;padding:0!important;margin:0!important;gap:0!important;border:0!important;border-bottom:1px solid var(--line54)!important;
+  box-shadow:none!important;border-radius:0!important;background:var(--bg54)!important;width:100%!important;
+}
+#appShell #profileView .ig-tabs .ig-tab {
+  flex:1;max-width:none!important;width:auto!important;min-height:46px;background:none!important;border:0!important;border-radius:0!important;
+  color:var(--mut54)!important;box-shadow:none!important;
+}
+#appShell #profileView .ig-tabs .ig-tab.active {color:var(--fg54)!important;box-shadow:inset 0 -2px var(--fg54)!important}
+#appShell :is(#profileView,#userProfileSheet) .ig-posts-grid {
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:2px!important;
+  margin:0!important;padding:0!important;background:var(--bg54)!important;
+}
+#appShell :is(#profileView,#userProfileSheet) .ig-grid-cell {
+  aspect-ratio:3/4!important;border-radius:0!important;box-shadow:none!important;border:none!important;background:var(--soft54)!important;
+}
+#appShell :is(#profileView,#userProfileSheet) .ig-grid-cell :is(.text-only,.profile-grid-placeholder){
+  box-sizing:border-box;padding:12%;color:var(--fg54)!important;background:var(--soft54)!important;
+  font-size:clamp(12px,2.4vw,20px);line-height:1.32;letter-spacing:-.02em;overflow-wrap:anywhere;font-weight:650;
+}
+#appShell #profileView #profileDiscoverSection {padding:4px var(--pad54) 10px!important}
+#appShell #profileView .discover-card {box-shadow:none!important;background:var(--bg54)!important;border:1px solid var(--line54)!important;border-radius:14px!important}
+#appShell #profileView :is(.discover-name,.ig-discover-head){color:var(--fg54)!important}
+#appShell #profileView :is(.discover-sub,.discover-close){color:var(--mut54)!important}
+#appShell #profileView #profileForm {max-width:590px;margin:auto;padding-inline:var(--pad54)!important}
+#appShell #profileView #profileForm .field :is(input,textarea) {
+  font-size:16px;color:var(--fg54)!important;background:var(--bg54)!important;
+  border:1px solid var(--line54)!important;box-shadow:none!important;border-radius:12px!important;
+}
+#appShell #profileView #profileForm label.field>span {color:var(--fg54)!important}
+
+/* People search */
+#appShell #searchView .search-wrap {max-width:640px;padding:calc(8px + env(safe-area-inset-top)) var(--pad54) calc(100px + env(safe-area-inset-bottom))}
+#appShell #searchView .search-greet {padding:8px 0 0}
+#appShell #searchView .sg-title {font-size:24px;color:var(--fg54)!important;letter-spacing:-.04em}
+#appShell #searchView .sg-sub {display:none}
+#appShell #searchView .search-bar {
+  color:var(--mut54)!important;box-shadow:none!important;background:var(--soft54)!important;
+  border-radius:13px!important;padding:10px 14px!important;border:0!important;
+}
+#appShell #searchView .search-bar:focus-within {outline:2px solid var(--accent54);outline-offset:2px}
+#appShell #searchInput {color:var(--fg54)!important;font-size:16px!important}
+#appShell #searchInput::placeholder,#appShell #searchView :is(.search-bar svg,.un,#searchOnlineCount){color:var(--mut54)!important;opacity:1!important}
+#appShell #searchView :is(.search-online-head,.search-divider,.search-online-head .t) {
+  font-weight:700!important;font-size:15px!important;color:var(--fg54)!important;text-transform:none;letter-spacing:0;
+}
+#appShell #searchView .search-divider::after,#appShell #searchView .search-divider::before {display:none}
+#appShell #searchView .on-ring {background:var(--line54)!important;padding:1px;box-shadow:none!important}
+#appShell #searchView .on-lbl {font-size:12px!important;color:var(--fg54)!important}
+#appShell #searchView #searchResults {gap:0}
+#appShell #searchView #searchResults>li {
+  min-height:68px;padding:9px 0!important;border-radius:0!important;border:0!important;
+  background:var(--bg54)!important;box-shadow:none!important;color:var(--fg54)!important;
+}
+#appShell #searchView #searchResults .nm {color:var(--fg54)!important;font-size:15px!important;font-weight:650}
+#appShell #searchView #searchResults .un{font-size:14px}
+#appShell #searchView #searchResults .sr-pill{min-width:88px;font-size:13px!important}
+@media(min-width:760px){
+ #appShell :is(#profileView,#userProfileSheet) {--avatar54:128px;--pad54:32px}
+ #appShell :is(#profileView,#userProfileSheet) .aura-row {gap:42px}
+ #appShell :is(#profileView,#userProfileSheet) .aura-stats {max-width:420px}
+ #appShell :is(#profileView,#userProfileSheet) .ig-profile-actions {max-width:540px}
+ #appShell #profileView .profile-titlebar,#appShell #searchView .search-greet {padding-top:24px!important}
+}
+@media(max-width:360px){
+ #appShell :is(#profileView,#userProfileSheet) .ig-profile-actions .ig-action-btn {font-size:12px!important;padding-inline:5px!important}
+}
+#appShell #profileView #profileViewMode .ig-tabs {display:grid!important;grid-template-columns:repeat(2, minmax(0,1fr))!important}
+#appShell #profileView #profileViewMode .ig-tabs button.ig-tab {width:100%!important;min-height:46px!important;display:grid!important;place-items:center!important}

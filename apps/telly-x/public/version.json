@@ -1,0 +1,13 @@
+{
+ "apkVersion": 11,
+ "web": "1.5.6",
+ "apkUrl": "https://example.invalid/apk/TELLY-X-v1.5.6.apk",
+ "page": "https://example.invalid/download",
+ "sha256": "ff85dce1aeafd8ecb813817fe842dd2b3ffd7c4a53ba573149562e6dd4789f69",
+ "notes": [
+  "PC: keyboard shortcuts (N, /, 1-4, Esc)",
+  "PC: side-by-side cards, bigger chart + calendar",
+  "PC: two-column settings + print view",
+  "\u2744 Weekly streak freeze \u2014 one off day is forgiven"
+ ]
+}
